@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkSmart | Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="parksmart-login-page">
+
+    <header class="login-navbar">
+        <a href="index.html" class="login-logo">
+            🅿️ Park<span>Smart</span>
+        </a>
+        <a href="index.html" class="home-link">⌂ Home</a>
+    </header>
+
+    <main class="login-main">
+
+        <section class="login-visual">
+
+            <div class="visual-content">
+                <h1>Join <span>ParkSmart</span></h1>
+                <h2>Find <span>•</span> Book <span>•</span> Park</h2>
+                <p>Start Your Smart Parking Journey!</p>
+            </div>
+
+            <div class="vehicle-image vehicle-gallery">
+                <img
+                    src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900"
+                    alt="Luxury car"
+                >
+                <img
+                    src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900"
+                    alt="Motorcycle"
+                >
+            </div>
+
+            <div class="login-benefits">
+                <div>
+                    <span>🛡️</span>
+                    <p>Secure<br>Parking</p>
+                </div>
+                <div>
+                    <span>🕒</span>
+                    <p>Easy<br>Booking</p>
+                </div>
+                <div>
+                    <span>🔔</span>
+                    <p>Instant<br>Updates</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="login-form-section">
+
+            <div class="login-box redesigned-login-box">
+
+                <div class="login-icon">🅿️</div>
+
+                <h1>Create Account</h1>
+                <p class="login-subtitle">
+                    Join ParkSmart today!
+                </p>
+
+                <form id="signupForm">
+
+                    <div class="login-input-group">
+                        <span>👤</span>
+                        <input
+                            type="text"
+                            id="signupName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="login-input-group">
+                        <span>✉️</span>
+                        <input
+                            type="email"
+                            id="signupEmail"
+                            placeholder="Enter your email address"
+                            required
+                        >
+                    </div>
+
+                    <div class="login-input-group">
+                        <span>🔒</span>
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Create password"
+                            minlength="6"
+                            required
+                        >
+                    </div>
+
+                    <div class="login-input-group">
+                        <span>🔐</span>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="login-submit-btn">
+                        Create Account
+                    </button>
+
+                    <p id="signupMessage" class="login-message"></p>
+
+                </form>
+
+                <div class="login-or">
+                    <span></span>
+                    OR
+                    <span></span>
+                </div>
+
+                <p class="login-subtitle">
+                    Already have an account?
+                </p>
+
+                <a href="login.html" class="create-account-btn">
+                    Login to Your Account
+                </a>
+
+                <p class="login-tagline">
+                    Park Smart, <span>Live Better</span>
+                </p>
+
+                <a href="index.html" class="back-home-link">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="signup.js"></script>
+
+</body>
+</html>
