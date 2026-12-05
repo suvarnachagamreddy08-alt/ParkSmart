@@ -1347,3 +1347,181 @@ body.light-mode .history-card {
     font-size: 16px;
     text-transform: uppercase;
 }
+
+.ticket-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.ticket-actions button {
+    background: #0f766e;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.ticket-actions button:hover {
+    background: #115e59;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .parksmart-qr-ticket,
+    .parksmart-qr-ticket * {
+        visibility: visible;
+    }
+
+    .parksmart-qr-ticket {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 100%;
+        border: 1px solid #333;
+    }
+
+    .ticket-actions {
+        display: none;
+    }
+}
+
+/* PARKSMART PRINT TICKET */
+
+@media print {
+
+    body.printing-ticket * {
+        visibility: hidden !important;
+    }
+
+    body.printing-ticket .parksmart-qr-ticket.print-target,
+    body.printing-ticket .parksmart-qr-ticket.print-target * {
+        visibility: visible !important;
+    }
+
+    body.printing-ticket .parksmart-qr-ticket.print-target {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 30px;
+        background: white !important;
+        color: black !important;
+        border: 2px solid #0f766e;
+        border-radius: 12px;
+    }
+
+    body.printing-ticket .ticket-actions {
+        display: none !important;
+    }
+
+    body.printing-ticket .parksmart-qr-ticket img {
+        display: block;
+        margin: 20px auto;
+    }
+}
+
+.ticket-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.ticket-actions button {
+    display: inline-block;
+    background: #0f766e;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.ticket-actions button:hover {
+    background: #115e59;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .booking-details,
+    .booking-details * {
+        visibility: visible;
+    }
+
+    .booking-details {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    .ticket-actions {
+        display: none !important;
+    }
+}
+
+.ticket-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.ticket-actions button {
+    display: inline-block;
+    background: #0f766e;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.ticket-actions button:hover {
+    background: #115e59;
+}
+
+@media print {
+    body.printing-ticket * {
+        visibility: hidden !important;
+    }
+
+    body.printing-ticket .print-target,
+    body.printing-ticket .print-target * {
+        visibility: visible !important;
+    }
+
+    body.printing-ticket .print-target {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+        color: black;
+        padding: 20px;
+    }
+
+    body.printing-ticket .ticket-actions {
+        display: none !important;
+    }
+}
