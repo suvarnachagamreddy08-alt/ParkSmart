@@ -1,3 +1,13 @@
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { auth, db } from "./firebase.js";
+
+import {
+    collection,
+    doc,
+    onSnapshot,
+    runTransaction,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -31,7 +41,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const totalSlots = 20;
 
-    let occupied = [2, 5, 7, 9, 11, 14, 17, 19];
+   let occupied = [];
+let parkingUnsubscribe = null;
     let selectedSlot = null;
     let selectedLocationName = "City Center Parking";
     let currentSlotFilter = "all";
@@ -668,8 +679,80 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (cancelBookingBtn) cancelBookingBtn.hidden = true;
 
-    displaySlots();
-    updateAdminDashboard();
-    displayBookingHistory();
+    
+displaySlots();
+updateAdminDashboard();
+displayBookingHistory();
 
+// FIRESTORE REAL-TIME PARKING UPDATES
+onAuthStateChanged(auth, function (user) {
+    if (!user || !user.emailVerified) return;
+
+    if (parkingUnsubscribe) {
+        parkingUnsubscribe();
+    }
+
+    parkingUnsubscribe = onSnapshot(
+        collection(db, "parkingSlots"),
+        function (snapshot) {
+            occupied = [];
+
+            snapshot.forEach(function (parkingDoc) {
+                const slotData = parkingDoc.data();
+
+                if (slotData.status === "booked") {
+                    occupied.push(Number(slotData.slotNumber));
+                }
+            });
+
+            displaySlots();
+            updateAdminDashboard();
+        },
+        function (error) {
+            console.error("Parking updates error:", error);
+            if (bookingMessage) {
+                bookingMessage.textContent =
+                    "Unable to load parking updates. Please try again.";
+            }
+        }
+    );
+});
+// FIRESTORE REAL-TIME PARKING UPDATES
+
+onAuthStateChanged(auth, function (user) {
+
+    if (parkingUnsubscribe) {
+        parkingUnsubscribe();
+        parkingUnsubscribe = null;
+    }
+
+    if (!user || !user.emailVerified) {
+        return;
+    }
+
+    parkingUnsubscribe = onSnapshot(
+        collection(db, "parkingSlots"),
+
+        function (snapshot) {
+
+            occupied = [];
+
+            snapshot.forEach(function (parkingDoc) {
+                const slotData = parkingDoc.data();
+
+                if (slotData.status === "booked") {
+                    occupied.push(Number(slotData.slotNumber));
+                }
+            });
+
+            displaySlots();
+            updateAdminDashboard();
+        },
+
+        function (error) {
+            console.error("Firestore error:", error);
+            alert("Unable to load parking updates. Please check your connection.");
+        }
+    );
+});
 });
