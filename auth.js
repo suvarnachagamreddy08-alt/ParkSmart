@@ -15,7 +15,6 @@ onAuthStateChanged(auth, async function (user) {
     }
 
     try {
-        // Get the latest email verification status
         await reload(user);
 
         if (!user.emailVerified) {
@@ -25,45 +24,51 @@ onAuthStateChanged(auth, async function (user) {
             return;
         }
 
-        const navLinks = document.querySelector(".nav-links");
+        const navbar = document.querySelector(".navbar");
 
-        if (navLinks) {
+        if (!navbar) return;
 
-            // Welcome message
-            if (!document.getElementById("welcomeUser")) {
-                const welcomeItem = document.createElement("li");
-                welcomeItem.id = "welcomeUser";
+        // Create separate user actions section
+        let userActions = document.querySelector(".nav-user-actions");
 
-                const welcomeText = document.createElement("span");
-                welcomeText.textContent =
-                    "Welcome, " + (user.displayName || user.email) + "!";
+        if (!userActions) {
+            userActions = document.createElement("div");
+            userActions.className = "nav-user-actions";
+            navbar.appendChild(userActions);
+        }
 
-                welcomeItem.appendChild(welcomeText);
-                navLinks.appendChild(welcomeItem);
-            }
+        // Welcome message
+        let welcome = document.getElementById("welcomeUser");
 
-            // Logout button
-            if (!document.getElementById("logoutBtn")) {
-                const logoutItem = document.createElement("li");
+        if (!welcome) {
+            welcome = document.createElement("span");
+            welcome.id = "welcomeUser";
+            userActions.appendChild(welcome);
+        }
 
-                const logoutButton = document.createElement("button");
-                logoutButton.id = "logoutBtn";
-                logoutButton.textContent = "Logout";
-                logoutButton.className = "nav-btn";
-                logoutButton.type = "button";
+        welcome.textContent =
+            "Welcome, " + (user.displayName || user.email) + "!";
 
-                logoutButton.addEventListener("click", async function () {
-                    try {
-                        await signOut(auth);
-                        window.location.replace("login.html");
-                    } catch (error) {
-                        alert("Logout failed: " + error.message);
-                    }
-                });
+        // Logout button
+        let logoutButton = document.getElementById("logoutBtn");
 
-                logoutItem.appendChild(logoutButton);
-                navLinks.appendChild(logoutItem);
-            }
+        if (!logoutButton) {
+            logoutButton = document.createElement("button");
+            logoutButton.id = "logoutBtn";
+            logoutButton.className = "nav-btn logout-btn";
+            logoutButton.type = "button";
+            logoutButton.textContent = "Logout";
+
+            logoutButton.addEventListener("click", async function () {
+                try {
+                    await signOut(auth);
+                    window.location.replace("login.html");
+                } catch (error) {
+                    alert("Logout failed: " + error.message);
+                }
+            });
+
+            userActions.appendChild(logoutButton);
         }
 
     } catch (error) {
@@ -72,3 +77,4 @@ onAuthStateChanged(auth, async function (user) {
     }
 
 });
+
