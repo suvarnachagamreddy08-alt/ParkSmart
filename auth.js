@@ -15,10 +15,12 @@ onAuthStateChanged(auth, async function (user) {
     }
 
     try {
+        // Refresh user verification status
         await reload(user);
 
         if (!user.emailVerified) {
             alert("Please verify your email before accessing ParkSmart.");
+
             await signOut(auth);
             window.location.replace("login.html");
             return;
@@ -28,8 +30,17 @@ onAuthStateChanged(auth, async function (user) {
 
         if (!navbar) return;
 
+        // Hide Login button for logged-in users
+        const loginButton = navbar.querySelector(
+            'a[href="login.html"]'
+        );
+
+        if (loginButton) {
+            loginButton.style.display = "none";
+        }
+
         // Create separate user actions section
-        let userActions = document.querySelector(".nav-user-actions");
+        let userActions = navbar.querySelector(".nav-user-actions");
 
         if (!userActions) {
             userActions = document.createElement("div");
@@ -54,18 +65,22 @@ onAuthStateChanged(auth, async function (user) {
 
         if (!logoutButton) {
             logoutButton = document.createElement("button");
+
             logoutButton.id = "logoutBtn";
             logoutButton.className = "nav-btn logout-btn";
             logoutButton.type = "button";
             logoutButton.textContent = "Logout";
 
             logoutButton.addEventListener("click", async function () {
+
                 try {
                     await signOut(auth);
                     window.location.replace("login.html");
+
                 } catch (error) {
                     alert("Logout failed: " + error.message);
                 }
+
             });
 
             userActions.appendChild(logoutButton);
@@ -73,8 +88,8 @@ onAuthStateChanged(auth, async function (user) {
 
     } catch (error) {
         console.error("Authentication error:", error);
+
         alert("Unable to check email verification. Please try again.");
     }
 
 });
-
