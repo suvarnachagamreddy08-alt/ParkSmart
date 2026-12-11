@@ -3055,3 +3055,202 @@ section.location-section .location-card {
         grid-template-columns: 1fr !important;
     }
 }
+
+/* =====================================
+   PARKSMART - CORPORATE EDITION
+   Midnight Navy + Professional Teal
+===================================== */
+
+:root {
+    --ps-navy: #142B43;
+    --ps-teal: #287C83;
+    --ps-mist: #EAF0F4;
+    --ps-white: #FFFFFF;
+    --ps-graphite: #344454;
+    --ps-green: #25845A;
+    --ps-red: #C45158;
+    --ps-gold: #C6A76B;
+    --ps-border: #DCE4EA;
+}
+
+/* Global */
+body {
+    background: var(--ps-mist) !important;
+    color: var(--ps-graphite) !important;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Navigation */
+.navbar {
+    background: var(--ps-navy) !important;
+    box-shadow: 0 4px 18px rgba(20, 43, 67, 0.12);
+}
+
+.navbar a {
+    color: var(--ps-white) !important;
+}
+
+.navbar a:hover {
+    color: #8ED1CC !important;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(
+        120deg,
+        #142B43,
+        #20546A
+    ) !important;
+    color: var(--ps-white) !important;
+}
+
+.hero h1,
+.hero h2,
+.hero p {
+    color: var(--ps-white) !important;
+}
+
+/* Sections */
+section {
+    scroll-margin-top: 90px;
+}
+
+section h2,
+section h3 {
+    color: var(--ps-navy);
+}
+
+/* Dashboard and Cards */
+.stats-card,
+.stat-card,
+.location-card,
+.booking-card,
+.admin-card,
+.history-card,
+.info-card {
+    background: var(--ps-white) !important;
+    border: 1px solid var(--ps-border);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(20, 43, 67, 0.06);
+}
+
+/* Parking Dashboard */
+#parking {
+    background: var(--ps-mist);
+}
+
+#parking .parking-grid,
+#parkingGrid {
+    gap: 16px;
+}
+
+/* Parking Slots */
+.parking-slot {
+    border-radius: 10px !important;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.parking-slot.available,
+.slot.available {
+    background: #E3F3EA !important;
+    color: var(--ps-green) !important;
+    border: 1px solid #A9D6BB !important;
+}
+
+.parking-slot.occupied,
+.slot.occupied {
+    background: #F9E7E8 !important;
+    color: var(--ps-red) !important;
+    border: 1px solid #E8B8BC !important;
+}
+
+.parking-slot.selected,
+.slot.selected {
+    background: var(--ps-teal) !important;
+    color: var(--ps-white) !important;
+    border: 2px solid var(--ps-navy) !important;
+}
+
+/* Buttons */
+button,
+.btn,
+.primary-btn {
+    border-radius: 9px;
+    transition: all 0.2s ease;
+}
+
+button[type="submit"],
+#bookBtn,
+.primary-btn {
+    background: var(--ps-teal) !important;
+    color: var(--ps-white) !important;
+    border: none !important;
+}
+
+button:hover,
+.btn:hover {
+    filter: brightness(0.95);
+}
+
+/* Forms */
+input,
+select,
+textarea {
+    background: var(--ps-white) !important;
+    color: var(--ps-graphite) !important;
+    border: 1px solid var(--ps-border) !important;
+    border-radius: 8px !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--ps-teal) !important;
+    box-shadow: 0 0 0 3px rgba(40, 124, 131, 0.12);
+}
+
+/* Location Cards */
+.location-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.location-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(20, 43, 67, 0.10);
+}
+
+/* Booking Panel */
+#bookingDetails {
+    background: var(--ps-white);
+    border-radius: 14px;
+    border: 1px solid var(--ps-border);
+    padding: 22px;
+}
+
+/* Footer */
+footer {
+    background: var(--ps-navy) !important;
+    color: var(--ps-white) !important;
+}
+
+footer a {
+    color: #8ED1CC !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px;
+    }
+
+    .hero {
+        padding: 55px 18px;
+    }
+
+    #parkingGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
