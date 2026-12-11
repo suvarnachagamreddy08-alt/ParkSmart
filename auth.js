@@ -15,7 +15,7 @@ onAuthStateChanged(auth, async function (user) {
     }
 
     try {
-        // Refresh user verification status
+        // Refresh email verification status
         await reload(user);
 
         if (!user.emailVerified) {
@@ -30,16 +30,16 @@ onAuthStateChanged(auth, async function (user) {
 
         if (!navbar) return;
 
-        // Hide Login button for logged-in users
-        const loginButton = navbar.querySelector(
+        // Completely remove Login button
+        const loginButtons = navbar.querySelectorAll(
             'a[href="login.html"]'
         );
 
-        if (loginButton) {
-            loginButton.style.display = "none";
-        }
+        loginButtons.forEach(function (button) {
+            button.remove();
+        });
 
-        // Create separate user actions section
+        // Create user actions section
         let userActions = navbar.querySelector(".nav-user-actions");
 
         if (!userActions) {
@@ -72,15 +72,12 @@ onAuthStateChanged(auth, async function (user) {
             logoutButton.textContent = "Logout";
 
             logoutButton.addEventListener("click", async function () {
-
                 try {
                     await signOut(auth);
                     window.location.replace("login.html");
-
                 } catch (error) {
                     alert("Logout failed: " + error.message);
                 }
-
             });
 
             userActions.appendChild(logoutButton);
@@ -88,7 +85,6 @@ onAuthStateChanged(auth, async function (user) {
 
     } catch (error) {
         console.error("Authentication error:", error);
-
         alert("Unable to check email verification. Please try again.");
     }
 
