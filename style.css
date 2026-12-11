@@ -2875,3 +2875,151 @@ body.light-mode h4 {
         padding: 20px;
     }
 }
+
+/* ===== PARKING LOCATION SECTION REDESIGN ===== */
+
+.location-section {
+    padding: 85px 6%;
+    background: #f4f8fc;
+}
+
+.location-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.location-heading h2 {
+    color: #10213d;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.location-heading > p:last-child {
+    color: #64748b;
+    font-size: 17px;
+}
+
+.location-search {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto 38px;
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+}
+
+.location-search input {
+    flex: 1;
+    min-width: 0;
+    height: 58px;
+    padding: 0 20px;
+    border: 2px solid #dce5ef;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+}
+
+.location-search input:focus {
+    border-color: #00bfa6;
+}
+
+.location-search button {
+    min-width: 125px;
+    border: none;
+    border-radius: 12px;
+    background: #00bfa6;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.location-results {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.location-card {
+    min-width: 0;
+    min-height: 270px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e1e9f0;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(16, 33, 61, 0.06);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.location-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(16, 33, 61, 0.12);
+}
+
+.location-card h3 {
+    color: #10213d;
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.location-card p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.location-card button {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #10213d;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.location-card button:hover {
+    background: #00a991;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .location-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .location-section {
+        padding: 60px 5%;
+    }
+
+    .location-heading h2 {
+        font-size: 27px;
+    }
+
+    .location-search {
+        flex-direction: column;
+    }
+
+    .location-search button {
+        min-height: 50px;
+    }
+
+    .location-results {
+        grid-template-columns: 1fr;
+    }
+
+    .location-card {
+        min-height: 230px;
+    }
+}
