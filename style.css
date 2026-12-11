@@ -2671,3 +2671,207 @@ body.light-mode h4 {
         padding: 10px 15px;
     }
 }
+
+/* =====================================
+   PARKSMART - NAVY BLUE + TEAL THEME
+   PARKING SECTION REDESIGN
+===================================== */
+
+.parking-dashboard {
+    background: linear-gradient(135deg, #101d38, #19375a);
+    color: #ffffff;
+    padding: 85px 6%;
+}
+
+.parking-dashboard .dashboard-heading h2 {
+    color: #ffffff;
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.parking-dashboard .dashboard-heading > p:last-child {
+    color: #c5d5e8;
+}
+
+.parking-dashboard .tagline {
+    color: #00d6b2;
+    letter-spacing: 2px;
+}
+
+.parking-dashboard .parking-legend {
+    color: #e5edf7;
+    margin: 35px 0;
+}
+
+.parking-dashboard .slot-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 30px 0 40px;
+}
+
+.parking-dashboard .slot-filters button {
+    background: #203b5c;
+    color: #ffffff;
+    border: 1px solid #3c5c7d;
+    border-radius: 12px;
+    padding: 13px 28px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.parking-dashboard .slot-filters button:hover {
+    background: #00bfa5;
+    color: #10243e;
+    border-color: #00d6b2;
+    transform: translateY(-2px);
+}
+
+/* Parking slot grid - preserve responsive layout */
+.parking-dashboard .parking-grid {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 45px;
+    gap: 22px;
+}
+
+/* Available slots */
+.parking-dashboard .slot.available {
+    background: #d9f8f0;
+    color: #087c6c;
+    border: 2px solid #55d6bd;
+    border-radius: 18px;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.12);
+    transition: 0.25s ease;
+}
+
+.parking-dashboard .slot.available:hover {
+    background: #baf3e6;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0, 214, 178, 0.18);
+}
+
+/* Occupied slots */
+.parking-dashboard .slot.occupied {
+    background: #ffe4e7;
+    color: #b42335;
+    border: 2px solid #ff9da9;
+    border-radius: 18px;
+}
+
+/* Selected slot */
+.parking-dashboard .slot.selected {
+    background: #dceaff;
+    color: #1455a0;
+    border: 3px solid #4285e8;
+    border-radius: 18px;
+    box-shadow: 0 0 0 4px rgba(66, 133, 232, 0.18);
+}
+
+/* Booking panel */
+.parking-dashboard .booking-info {
+    max-width: 1050px;
+    margin: 45px auto 0;
+    padding: 35px;
+    background: #ffffff;
+    color: #172b49;
+    border: 1px solid #dce5ef;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Fee calculator and vehicle card */
+.parking-dashboard .fee-calculator,
+.parking-dashboard .vehicle-selection {
+    background: #f1f8fc;
+    border: 1px solid #d9e7ef;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.parking-dashboard .booking-info h3 {
+    color: #172b49;
+}
+
+.parking-dashboard .booking-info label {
+    color: #40536c;
+    font-weight: 600;
+}
+
+.parking-dashboard .booking-info select,
+.parking-dashboard .booking-info input {
+    width: 100%;
+    padding: 13px 15px;
+    margin-top: 10px;
+    border: 1px solid #cbd8e5;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #172b49;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.parking-dashboard .booking-info select:focus,
+.parking-dashboard .booking-info input:focus {
+    outline: none;
+    border-color: #00bfa5;
+    box-shadow: 0 0 0 3px rgba(0, 191, 165, 0.13);
+}
+
+.parking-dashboard #bookingMessage {
+    color: #087c6c;
+    margin: 22px 0;
+}
+
+.parking-dashboard #bookBtn {
+    background: #00bfa5;
+    color: #10243e;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 28px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.parking-dashboard #bookBtn:hover:not(:disabled) {
+    background: #00d6b2;
+    transform: translateY(-2px);
+}
+
+.parking-dashboard #bookBtn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.parking-dashboard .booking-details {
+    color: #172b49;
+}
+
+.parking-dashboard .cancel-booking-btn {
+    border-radius: 10px;
+    padding: 12px 22px;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .parking-dashboard {
+        padding: 60px 18px;
+    }
+
+    .parking-dashboard .dashboard-heading h2 {
+        font-size: 29px;
+    }
+
+    .parking-dashboard .slot-filters button {
+        padding: 11px 17px;
+    }
+
+    .parking-dashboard .booking-info {
+        padding: 20px;
+    }
+}
