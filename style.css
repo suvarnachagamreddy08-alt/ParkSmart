@@ -1,3256 +1,379 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body {
-    background: #f4f7fb;
-    color: #17243c;
-}
-
-.navbar {
-    background: #101c35;
-    color: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 8%;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-}
-
-.logo span {
-    color: #00c6a2;
-}
-
-.nav-links {
-    display: flex;
-    list-style: none;
-    gap: 30px;
-}
-
-.nav-links a {
-    color: white;
-    text-decoration: none;
-}
-
-.nav-links a:hover {
-    color: #00c6a2;
-}
-
-.nav-btn, .primary-btn {
-    background: #00bfa0;
-    color: #101c35;
-    text-decoration: none;
-    padding: 12px 22px;
-    border-radius: 8px;
-    font-weight: 600;
-}
-
-.hero {
-    min-height: 440px;
-    padding: 75px 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 35px;
-    background: linear-gradient(120deg, #101c35, #203d60);
-    color: white;
-}
-
-.hero-content {
-    max-width: 550px;
-}
-
-.tagline {
-    color: #00d4ae;
-    letter-spacing: 2px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.hero h1 {
-    font-size: 52px;
-    line-height: 1.2;
-    margin: 20px 0;
-}
-
-.hero h1 span {
-    color: #00d4ae;
-}
-
-.hero-text {
-    color: #d1dbe8;
-    line-height: 1.8;
-    margin-bottom: 30px;
-}
-
-.hero-image {
-    background: #ffffff12;
-    border: 1px solid #ffffff30;
-    border-radius: 25px;
-    padding: 65px 45px;
-    text-align: center;
-    min-width: 270px;
-}
-
-.parking-icon {
-    font-size: 100px;
-    margin-bottom: 15px;
-}
-
-.hero-image p {
-    color: #00d4ae;
-    margin-top: 10px;
-}
-
-.stats {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    padding: 45px 8%;
-    flex-wrap: wrap;
-}
-
-.stat-card {
-    background: white;
-    padding: 30px;
-    text-align: center;
-    border-radius: 15px;
-    width: 220px;
-    box-shadow: 0 5px 20px #152c4610;
-}
-
-.stat-card h2 {
-    color: #00a98e;
-    font-size: 35px;
-}
-
-.stat-card p {
-    color: #667085;
-}
-
-.about {
-    text-align: center;
-    padding: 55px 20px;
-}
-
-.about h2 {
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.about p {
-    color: #667085;
-}
-
-footer {
-    background: #101c35;
-    color: white;
-    text-align: center;
-    padding: 30px;
-    line-height: 2;
-}
-
-@media (max-width: 700px) {
-    .navbar {
-        flex-wrap: wrap;
-        gap: 18px;
-    }
-
-    .nav-links {
-        gap: 12px;
-        flex-wrap: wrap;
-    }
-
-    .hero {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .hero h1 {
-        font-size: 38px;
-    }
-
-    .hero-image {
-        min-width: auto;
-        width: 100%;
-    }
-}
-
-/* Parking Dashboard */
-
-.parking-dashboard {
-    padding: 60px 8%;
-    text-align: center;
-    background: #eaf0f6;
-}
-
-.dashboard-heading h2 {
-    font-size: 32px;
-    margin: 12px 0;
-    color: #101c35;
-}
-
-.dashboard-heading p:last-child {
-    color: #667085;
-}
-
-.parking-legend {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    margin: 30px 0;
-    flex-wrap: wrap;
-}
-
-.parking-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 15px;
-    max-width: 650px;
-    margin: auto;
-}
-
-.slot {
-    padding: 22px 10px;
-    border: none;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.available {
-    background: #d1fae5;
-    color: #047857;
-}
-
-.occupied {
-    background: #fee2e2;
-    color: #dc2626;
-    cursor: not-allowed;
-}
-
-.selected {
-    background: #bfdbfe;
-    color: #1d4ed8;
-    outline: 3px solid #2563eb;
-}
-
-.slot:hover:not(:disabled) {
-    transform: translateY(-3px);
-}
-
-.booking-info {
-
-    margin-top: 35px;
-}
-
-.booking-info h3 {
-    margin-bottom: 20px;
-    color: #101c35;
-}
-
-.primary-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-@media (max-width: 500px) {
-    .parking-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}.booking-details {
-    max-width: 400px;
-    margin: 25px auto;
-    padding: 25px;
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px #152c4615;
-    line-height: 2;
-    color: #101c35;
-}
-
-.booking-details h3 {
-    color: #00a98e;
-}
-
-.fee-calculator {
-    max-width: 400px;
-    margin: 25px auto;
-    padding: 25px;
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px #152c4615;
-}
-
-.fee-calculator label {
-    display: block;
-    margin: 15px 0 10px;
-}
-
-.fee-calculator select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #00bfa0;
-    border-radius: 8px;
-    font-size: 15px;
-}
-
-.fee-calculator h3:last-child {
-    margin-top: 18px;
-    color: #00a98e;
-}
-
-/* Parking Location Search */
-
-.location-section {
-    padding: 65px 8%;
-    text-align: center;
-    background: #ffffff;
-}
-
-.location-heading h2 {
-    font-size: 32px;
-    margin: 15px 0;
-    color: #101c35;
-}
-
-.location-heading p:last-child {
-    color: #667085;
-}
-
-.location-search {
-    display: flex;
-    max-width: 600px;
-    margin: 35px auto;
-    gap: 10px;
-}
-
-.location-search input {
-    flex: 1;
-    min-width: 0;
-    padding: 15px;
-    border: 2px solid #dce4ed;
-    border-radius: 8px;
-    font-size: 15px;
-    outline: none;
-}
-
-.location-search input:focus {
-    border-color: #00bfa0;
-}
-
-.location-search button {
-    padding: 14px 24px;
-    border: none;
-    background: #00bfa0;
-    color: #101c35;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.location-results {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    max-width: 950px;
-    margin: 30px auto;
-}
-
-.location-card {
-    padding: 25px;
-    border-radius: 15px;
-    background: #f1f6fa;
-    border: 1px solid #dce4ed;
-    text-align: left;
-}
-
-.location-card h3 {
-    color: #101c35;
-    margin-bottom: 12px;
-}
-
-.location-card p {
-    color: #667085;
-    margin-bottom: 15px;
-}
-
-.location-card button {
-    background: #101c35;
-    color: white;
-    padding: 10px 16px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-#locationMessage {
-    color: #009b80;
-    font-weight: 600;
-    margin-top: 20px;
-}
-
-@media (max-width: 700px) {
-    .location-results {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Admin Dashboard */
-
-.admin-dashboard {
-    padding: 60px 8%;
-    background: #101c35;
-    color: white;
-    text-align: center;
-}
-
-.admin-heading h2 {
-    font-size: 32px;
-    margin: 15px 0;
-}
-
-.admin-heading p:last-child {
-    color: #cbd5e1;
-}
-
-.admin-stats {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin: 35px 0;
-}
-
-.admin-card {
-    background: #203d60;
-    padding: 25px;
-    border-radius: 12px;
-    min-width: 180px;
-}
-
-.admin-card h3 {
-    color: #00d4ae;
-    font-size: 32px;
-}
-
-.admin-card p {
-    margin-top: 8px;
-}
-
-.admin-subtitle {
-    margin: 35px 0 20px;
-}
-
-.admin-slot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #203d60;
-    padding: 15px;
-    margin: 10px auto;
-    max-width: 450px;
-    border-radius: 10px;
-}
-
-.admin-slot button {
-    background: #00bfa0;
-    color: #101c35;
-    border: none;
-    padding: 9px 14px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: 600;
-}
-
-@media (max-width: 500px) {
-    .admin-slot {
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-}
-/* Booking History */
-
-.booking-history {
-    padding: 60px 8%;
-    background: #f1f5f9;
-    color: #101c35;
-    text-align: center;
-}
-
-.history-heading h2 {
-    font-size: 32px;
-    margin: 15px 0;
-}
-
-.history-heading p:last-child {
-    color: #64748b;
-}
-
-#bookingHistoryList {
-    margin-top: 30px;
-}
-
-.history-card {
-    background: white;
-    padding: 20px;
-    margin: 15px auto;
-    max-width: 550px;
-    border-radius: 12px;
-    text-align: left;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    border-left: 5px solid #00bfa0;
-}
-
-.history-card h3 {
-    color: #008f79;
-    margin-bottom: 12px;
-}
-
-.history-card p {
-    margin: 8px 0;
-}
-
-.empty-history {
-    color: #64748b;
-    margin-top: 25px;
-}/* =================================
-   MOBILE RESPONSIVE DESIGN
-================================= */
-
-/* Tablets */
-
-@media (max-width: 900px) {
-
-    .navbar {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 18px;
-        padding: 18px 5%;
-    }
-
-    .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .hero {
-        flex-wrap: wrap;
-        text-align: center;
-        padding: 50px 5%;
-    }
-
-    .hero-content {
-        width: 100%;
-    }
-
-}
-
-/* Mobile Phones */
-
-@media (max-width: 600px) {
-
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .nav-links {
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .nav-links a {
-        font-size: 15px;
-    }
-
-    .nav-btn {
-        width: 100%;
-        text-align: center;
-    }
-
-    .hero {
-        padding: 40px 6%;
-    }
-
-    .hero h1 {
-        font-size: 36px;
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    .hero-content {
-        width: 100%;
-    }
-
-    .admin-dashboard,
-    .booking-history {
-        padding: 40px 5%;
-    }
-
-    .admin-heading h2,
-    .history-heading h2 {
-        font-size: 26px;
-    }
-
-    .admin-card {
-        width: 100%;
-    }
-
-    .admin-slot {
-        width: 100%;
-        padding: 14px;
-    }
-
-    .history-card {
-        width: 100%;
-        padding: 16px;
-    }
-
-    #parkingGrid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-
-    .location-card {
-        width: 100%;
-    }
-
-    button {
-        max-width: 100%;
-    }
-
-}
-/* Dark and Light Mode Toggle */
-
-.theme-toggle {
-    background: #00bfa0;
-    color: #101c35;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 14px;
-}
-
-.theme-toggle:hover {
-    opacity: 0.85;
-}
-
-/* Light Mode */
-
-body.light-mode {
-    background: #f1f5f9;
-    color: #101c35;
-}
-
-body.light-mode header,
-body.light-mode .navbar,
-body.light-mode .admin-dashboard {
-    background: #e2e8f0;
-    color: #101c35;
-}
-
-body.light-mode .hero {
-    background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
-    color: #101c35;
-}
-
-body.light-mode .hero h1,
-body.light-mode .hero p,
-body.light-mode .nav-links a,
-body.light-mode .logo {
-    color: #101c35;
-}
-
-body.light-mode .admin-card,
-body.light-mode .admin-slot {
-    background: #ffffff;
-    color: #101c35;
-}
-
-body.light-mode .booking-history {
-    background: #ffffff;
-    color: #101c35;
-}
-
-body.light-mode .history-card {
-    background: #f1f5f9;
-    color: #101c35;
-}
-
-@media (max-width: 600px) {
-    .theme-toggle {
-        width: 100%;
-    }
-}
-/* Cancel Booking Button */
-
-.cancel-booking-btn {
-    background: #dc3545;
-    color: white;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 8px;
-    margin-top: 15px;
-    cursor: pointer;
-    font-weight: 600;
-}
-
-.cancel-booking-btn:hover {
-    background: #b02a37;
-}
-
-/* Login and Signup Pages */
-
-.login-section {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-    background: linear-gradient(135deg, #101c35, #087f83);
-}
-
-.login-card {
-    background: white;
-    color: #101c35;
-    width: 100%;
-    max-width: 420px;
-    padding: 35px;
-    border-radius: 18px;
-    text-align: center;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
-}
-
-.login-card h1 {
-    color: #008f83;
-    margin-bottom: 10px;
-}
-
-.login-card h2 {
-    margin: 25px 0 10px;
-}
-
-.login-card form {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.login-card input {
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 15px;
-}
-
-.login-card form button {
-    background: #00bfa0;
-    color: #101c35;
-    border: none;
-    padding: 14px;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-.login-card a {
-    color: #008f83;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.login-footer {
-    margin: 22px 0;
-}
-
-#loginMessage {
-    margin-top: 15px;
-    color: #008f83;
-}
-
-@media (max-width: 500px) {
-    .login-card {
-        padding: 25px 18px;
-    }
-}
-
-/* ===== PROFESSIONAL PARKSMART NAVBAR ===== */
-
-.navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 16px 4%;
-    flex-wrap: nowrap;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 16px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    flex-wrap: wrap;
-}
-
-.nav-links li {
-    display: flex;
-    align-items: center;
-    white-space: nowrap;
-}
-
-.nav-links a {
-    text-decoration: none;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-/* WELCOME USER HIGHLIGHT */
-
-#welcomeUser {
-    background: linear-gradient(135deg, #0f766e, #14b8a6);
-    color: white;
-    padding: 10px 16px;
-    border-radius: 25px;
-    font-weight: bold;
-    box-shadow: 0 3px 10px rgba(20, 184, 166, 0.25);
-}
-
-#welcomeUser span {
-    color: white;
-    font-size: 14px;
-}
-
-/* LOGOUT BUTTON */
-
-#logoutBtn {
-    background: #e11d48;
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-#logoutBtn:hover {
-    background: #be123c;
-    transform: translateY(-2px);
-}
-
-/* LIGHT MODE BUTTON */
-
-.theme-toggle {
-    background: #0f766e;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-/* FIND PARKING BUTTON */
-
-.nav-links .nav-btn {
-    border-radius: 8px;
-}
-
-/* TABLET AND MOBILE */
-
-@media (max-width: 1100px) {
-    .navbar {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .nav-links {
-        justify-content: center;
-    }
-}
-
-@media (max-width: 600px) {
-    .nav-links {
-        flex-direction: column;
-        width: 100%;
-        gap: 12px;
-    }
-
-    .nav-links li {
-        justify-content: center;
-    }
-}
-
-/* =================================
-   PARKSMART PREMIUM LOGIN DESIGN
-================================= */
-
-.parksmart-login-page {
-    margin: 0;
-    min-height: 100vh;
-    background: #031b35;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-/* Top Navbar */
-
-.login-navbar {
-    height: 75px;
-    padding: 0 4%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #03172e;
-    border-bottom: 2px solid #00d5d5;
-}
-
-.login-logo {
-    color: white;
-    font-size: 30px;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.login-logo span {
-    color: #00d5d5;
-}
-
-.home-link {
-    color: white;
-    text-decoration: none;
-    font-size: 17px;
-    font-weight: bold;
-}
-
-/* Main Layout */
-
-.login-main {
-    min-height: calc(100vh - 77px);
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: center;
-    padding: 35px 5%;
-    gap: 35px;
-}
-
-/* Left Visual */
-
-.login-visual {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-}
-
-.visual-content {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.visual-content h1 {
-    font-size: clamp(42px, 5vw, 68px);
-    margin: 0;
-    font-style: italic;
-    color: white;
-}
-
-.visual-content h1 span,
-.visual-content h2 span {
-    color: #00d5d5;
-}
-
-.visual-content h2 {
-    font-size: 27px;
-    margin: 10px 0;
-}
-
-.visual-content p {
-    font-size: 21px;
-    font-weight: bold;
-    color: #b8ffff;
-}
-
-.vehicle-image {
-    width: 100%;
-    height: 340px;
-    overflow: hidden;
-    border-radius: 18px;
-    border: 2px solid #00d5d5;
-    box-shadow: 0 0 25px rgba(0, 213, 213, 0.2);
-}
-
-.vehicle-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Benefits */
-
-.login-benefits {
-    display: flex;
-    justify-content: space-around;
-    gap: 12px;
-    margin-top: 28px;
-}
-
-.login-benefits div {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.login-benefits span {
-    font-size: 30px;
-}
-
-.login-benefits p {
-    font-weight: bold;
-    line-height: 1.4;
-}
-
-/* Login Card */
-
-.login-form-section {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-}
-
-.redesigned-login-box {
-    width: 100%;
-    max-width: 500px;
-    box-sizing: border-box;
-    padding: 38px 32px;
-    text-align: center;
-    background: linear-gradient(145deg, #062b4c, #031a35);
-    border: 2px solid #00d5d5;
-    border-radius: 28px;
-    box-shadow: 0 0 30px rgba(0, 213, 213, 0.2);
-}
-
-.login-icon {
-    font-size: 55px;
-    margin-bottom: 8px;
-}
-
-.redesigned-login-box h1 {
-    font-size: 36px;
-    margin: 5px 0 10px;
-    color: white;
-}
-
-.login-subtitle {
-    font-size: 19px;
-    color: #b8ffff;
-    margin-bottom: 30px;
-}
-
-/* Input Fields */
-
-.login-input-group {
-    display: flex;
-    align-items: center;
-    border: 2px solid #00d5d5;
-    border-radius: 15px;
-    margin-bottom: 20px;
-    overflow: hidden;
-    background: rgba(255,255,255,0.04);
-}
-
-.login-input-group span {
-    padding: 15px;
-    font-size: 21px;
-}
-
-.login-input-group input {
-    width: 100%;
-    min-width: 0;
-    padding: 18px 12px;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: white;
-    font-size: 15px;
-}
-
-.login-input-group input::placeholder {
-    color: #c5d5e5;
-}
-
-/* Forgot Password */
-
-.login-options {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    margin: 15px 0 25px;
-    font-size: 13px;
-    color: #d4e8f5;
-}
-
-.login-options a {
-    color: #00eeee;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-/* Login Button */
-
-.login-submit-btn {
-    width: 100%;
-    padding: 17px;
-    border: none;
-    border-radius: 35px;
-    background: linear-gradient(90deg, #00aeb8, #00ded0);
-    color: white;
-    font-size: 21px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.login-submit-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 20px rgba(0, 213, 213, 0.3);
-}
-
-.login-message {
-    min-height: 20px;
-    font-size: 14px;
-}
-
-/* OR Divider */
-
-.login-or {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 20px 0;
-}
-
-.login-or span {
-    flex: 1;
-    height: 1px;
-    background: #8ba6bd;
-}
-
-/* Create Account */
-
-.create-account-btn {
-    display: block;
-    padding: 15px;
-    border: 2px solid white;
-    border-radius: 35px;
-    color: white;
-    font-weight: bold;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.create-account-btn:hover {
-    background: #0b6570;
-    border-color: #00d5d5;
-}
-
-.login-tagline {
-    margin-top: 25px;
-    font-size: 18px;
-    font-style: italic;
-    font-weight: bold;
-}
-
-.login-tagline span {
-    color: #00d5d5;
-}
-
-.back-home-link {
-    display: inline-block;
-    margin-top: 10px;
-    color: #b8ffff;
-    text-decoration: none;
-}
-
-/* Mobile Responsive */
-
-@media (max-width: 900px) {
-    .login-main {
-        grid-template-columns: 1fr;
-        padding: 25px 5%;
-    }
-
-    .vehicle-image {
-        height: 280px;
-    }
-
-    .login-form-section {
-        margin-top: 15px;
-    }
-}
-
-@media (max-width: 500px) {
-    .login-navbar {
-        padding: 0 5%;
-    }
-
-    .login-logo {
-        font-size: 23px;
-    }
-
-    .vehicle-image {
-        height: 210px;
-    }
-
-    .login-benefits {
-        flex-wrap: wrap;
-    }
-
-    .redesigned-login-box {
-        padding: 28px 18px;
-    }
-
-    .redesigned-login-box h1 {
-        font-size: 29px;
-    }
-
-    .login-options {
-        font-size: 11px;
-    }
-}
-.vehicle-gallery {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5px;
-    overflow: hidden;
-    border-radius: 18px;
-    border: 2px solid #00d5d5;
-}
-
-.vehicle-gallery img {
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    object-fit: cover;
-}
-
-@media (max-width: 500px) {
-    .vehicle-gallery {
-        height: 210px;
-    }
-}
-
-/* PARKSMART QR BOOKING TICKET */
-
-.parksmart-qr-ticket {
-    margin: 25px auto;
-    padding: 20px;
-    max-width: 300px;
-    text-align: center;
-    background: #f0fdfa;
-    border: 2px solid #14b8a6;
-    border-radius: 16px;
-    color: #0f172a;
-}
-
-.parksmart-qr-ticket h3 {
-    color: #0f766e;
-    margin-bottom: 15px;
-}
-
-.parksmart-qr-ticket img {
-    display: block;
-    width: 180px;
-    height: 180px;
-    margin: 15px auto;
-    background: white;
-    padding: 8px;
-    border-radius: 10px;
-}
-
-.parksmart-qr-ticket p {
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-
-/* VEHICLE SELECTION */
-
-.vehicle-selection {
-    margin: 20px 0;
-    padding: 20px;
-    background: #102a43;
-    border: 1px solid #14b8a6;
-    border-radius: 14px;
-}
-
-.vehicle-selection h3 {
-    color: #ffffff;
-    margin-bottom: 14px;
-}
-
-.vehicle-selection select {
-    width: 100%;
-    padding: 13px;
-    border: 2px solid #14b8a6;
-    border-radius: 9px;
-    background: #ffffff;
-    color: #102a43;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.vehicle-selection select:focus {
-    outline: 2px solid #14b8a6;
-}
-
-.vehicle-number {
-    margin-top: 18px;
-}
-
-.vehicle-number label {
-    display: block;
-    color: white;
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-.vehicle-number input {
-    width: 100%;
-    padding: 13px;
-    border: 2px solid #14b8a6;
-    border-radius: 9px;
-    font-size: 16px;
-    text-transform: uppercase;
-}
-
-.ticket-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 18px;
-}
-
-.ticket-actions button {
-    background: #0f766e;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-}
-
-.ticket-actions button:hover {
-    background: #115e59;
-}
-
-@media print {
-    body * {
-        visibility: hidden;
-    }
-
-    .parksmart-qr-ticket,
-    .parksmart-qr-ticket * {
-        visibility: visible;
-    }
-
-    .parksmart-qr-ticket {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        max-width: 100%;
-        border: 1px solid #333;
-    }
-
-    .ticket-actions {
-        display: none;
-    }
-}
-
-/* PARKSMART PRINT TICKET */
-
-@media print {
-
-    body.printing-ticket * {
-        visibility: hidden !important;
-    }
-
-    body.printing-ticket .parksmart-qr-ticket.print-target,
-    body.printing-ticket .parksmart-qr-ticket.print-target * {
-        visibility: visible !important;
-    }
-
-    body.printing-ticket .parksmart-qr-ticket.print-target {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-        padding: 30px;
-        background: white !important;
-        color: black !important;
-        border: 2px solid #0f766e;
-        border-radius: 12px;
-    }
-
-    body.printing-ticket .ticket-actions {
-        display: none !important;
-    }
-
-    body.printing-ticket .parksmart-qr-ticket img {
-        display: block;
-        margin: 20px auto;
-    }
-}
-
-.ticket-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.ticket-actions button {
-    display: inline-block;
-    background: #0f766e;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.ticket-actions button:hover {
-    background: #115e59;
-}
-
-@media print {
-    body * {
-        visibility: hidden;
-    }
-
-    .booking-details,
-    .booking-details * {
-        visibility: visible;
-    }
-
-    .booking-details {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-    }
-
-    .ticket-actions {
-        display: none !important;
-    }
-}
-
-.ticket-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.ticket-actions button {
-    display: inline-block;
-    background: #0f766e;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.ticket-actions button:hover {
-    background: #115e59;
-}
-
-@media print {
-    body.printing-ticket * {
-        visibility: hidden !important;
-    }
-
-    body.printing-ticket .print-target,
-    body.printing-ticket .print-target * {
-        visibility: visible !important;
-    }
-
-    body.printing-ticket .print-target {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: white;
-        color: black;
-        padding: 20px;
-    }
-
-    body.printing-ticket .ticket-actions {
-        display: none !important;
-    }
-}
-
-/* =========================================
-   PARKSMART - PREMIUM DESIGN UPDATE
-   Navy Blue + Teal + Clean White
-   ========================================= */
+/* ==========================================
+   PARKSMART - FINAL CORPORATE COLOR THEME
+   ========================================== */
 
 :root {
-    --ps-navy: #101d36;
-    --ps-navy-light: #1b2d4d;
-    --ps-teal: #12b8a6;
-    --ps-teal-dark: #0d9488;
-    --ps-bg: #f3f6fa;
-    --ps-white: #ffffff;
-    --ps-text: #24324a;
-    --ps-muted: #718096;
-    --ps-border: #e2e8f0;
-    --ps-shadow: 0 8px 25px rgba(16, 29, 54, 0.08);
+    --brand-primary: #142B43;
+    --brand-secondary: #287C83;
+    --brand-accent: #72B7B0;
+    --page-background: #F3F6F8;
+    --card-background: #FFFFFF;
+    --main-text: #344454;
+    --muted-text: #718096;
+    --border-color: #DCE4EA;
+    --success: #25845A;
+    --danger: #C45158;
 }
 
 /* GLOBAL */
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    background: var(--ps-bg);
-    color: var(--ps-text);
-    font-family: 'Poppins', sans-serif;
-    line-height: 1.6;
+    background: var(--page-background) !important;
+    color: var(--main-text) !important;
 }
 
-body, button, input, select, textarea {
-    font-family: 'Poppins', sans-serif;
-}
-
-h1, h2, h3, h4 {
-    color: var(--ps-navy);
-    line-height: 1.3;
-}
-
-p {
-    color: var(--ps-muted);
+body:not(.parksmart-login-page) {
+    background-color: var(--page-background) !important;
 }
 
 /* NAVBAR */
-
-.navbar {
-    background: var(--ps-navy);
-    color: white;
-    padding: 14px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
-}
-
-.logo {
-    color: white;
-    font-size: 23px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.nav-links a,
-.nav-btn {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 9px 14px;
-    border-radius: 8px;
-    transition: 0.25s ease;
-}
-
-.nav-links a:hover,
-.nav-btn:hover {
-    background: var(--ps-teal);
-    color: white;
-}
-
-/* BUTTONS */
-
-button,
-.primary-btn,
-.login-submit-btn,
-.create-account-btn {
-    cursor: pointer;
-    transition: 0.25s ease;
-}
-
-.primary-btn,
-.login-submit-btn {
-    background: var(--ps-teal);
-    color: white;
-    border: none;
-    border-radius: 9px;
-    padding: 12px 22px;
-    font-weight: 600;
-    box-shadow: 0 4px 12px rgba(18,184,166,0.18);
-}
-
-.primary-btn:hover,
-.login-submit-btn:hover {
-    background: var(--ps-teal-dark);
-    transform: translateY(-2px);
-}
-
-/* HERO SECTION */
-
-.hero {
-    background: linear-gradient(135deg, #101d36, #1b3557);
-    color: white;
-    padding: 75px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 45px;
-}
-
-.hero-content {
-    max-width: 620px;
-}
-
-.hero h1 {
-    color: white;
-    font-size: clamp(32px, 5vw, 52px);
-    font-weight: 700;
-    margin-bottom: 18px;
-}
-
-.hero-text,
-.tagline {
-    color: #dce8f5;
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-.hero-image {
-    max-width: 440px;
-    width: 100%;
-}
-
-.parking-icon {
-    color: var(--ps-teal);
-}
-
-/* STATS */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 22px;
-    padding: 35px 5%;
-}
-
-.stat-card {
-    background: white;
-    border: 1px solid var(--ps-border);
-    border-radius: 14px;
-    padding: 24px;
-    text-align: center;
-    box-shadow: var(--ps-shadow);
-    transition: 0.25s ease;
-}
-
-.stat-card:hover {
-    transform: translateY(-5px);
-}
-
-.stat-card h2,
-.stat-card h3 {
-    color: var(--ps-teal-dark);
-}
-
-/* COMMON SECTIONS */
-
-.about,
-.location-section,
-.booking-history,
-.parking-dashboard,
-.admin-dashboard {
-    padding: 45px 5%;
-}
-
-.dashboard-heading,
-.location-heading,
-.history-heading,
-.admin-heading {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.dashboard-heading h2,
-.location-heading h2,
-.history-heading h2,
-.admin-heading h2 {
-    font-size: 29px;
-    font-weight: 700;
-}
-
-/* PARKING DASHBOARD */
-
-.parking-dashboard {
-    background: #f8fafc;
-}
-
-.parking-legend {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin: 20px 0 30px;
-}
-
-.parking-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
-    gap: 15px;
-    max-width: 850px;
-    margin: 25px auto;
-}
-
-.slot {
-    min-height: 75px;
-    border-radius: 12px;
-    border: 2px solid transparent;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: 0.2s ease;
-}
-
-.slot.available {
-    background: #d9f8f2;
-    color: #087f70;
-    border-color: #a5e9dc;
-}
-
-.slot.occupied {
-    background: #fee2e2;
-    color: #b42318;
-    border-color: #fecaca;
-    cursor: not-allowed;
-}
-
-.slot.selected {
-    background: var(--ps-navy);
-    color: white;
-    border-color: var(--ps-teal);
-    box-shadow: 0 0 0 3px rgba(18,184,166,0.2);
-}
-
-.slot.available:hover {
-    transform: translateY(-3px);
-    border-color: var(--ps-teal);
-}
-
-.booking-info,
-.booking-details,
-.fee-calculator {
-    background: white;
-    border: 1px solid var(--ps-border);
-    border-radius: 14px;
-    padding: 24px;
-    margin: 20px auto;
-    max-width: 850px;
-    box-shadow: var(--ps-shadow);
-}
-
-/* LOCATION CARDS */
-
-.location-results {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-}
-
-.location-card {
-    background: white;
-    border: 1px solid var(--ps-border);
-    border-radius: 14px;
-    padding: 23px;
-    box-shadow: var(--ps-shadow);
-    transition: 0.25s ease;
-}
-
-.location-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--ps-teal);
-}
-
-.location-search {
-    max-width: 600px;
-    width: 100%;
-    margin: 0 auto 25px;
-}
-
-/* INPUT FIELDS */
-
-input,
-select,
-textarea {
-    max-width: 100%;
-    border: 1px solid #cbd5e1;
-    border-radius: 9px;
-    padding: 12px 14px;
-    background: white;
-    color: var(--ps-text);
-    outline: none;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: var(--ps-teal);
-    box-shadow: 0 0 0 3px rgba(18,184,166,0.12);
-}
-
-/* BOOKING HISTORY */
-
-.history-card {
-    background: white;
-    border: 1px solid var(--ps-border);
-    border-radius: 13px;
-    padding: 22px;
-    margin: 15px 0;
-    box-shadow: var(--ps-shadow);
-}
-
-.empty-history {
-    text-align: center;
-    padding: 35px;
-    color: var(--ps-muted);
-}
-
-.cancel-booking-btn {
-    background: #dc3545;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 16px;
-}
-
-/* ADMIN DASHBOARD */
-
-.admin-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 18px;
-}
-
-.admin-card {
-    background: white;
-    border: 1px solid var(--ps-border);
-    border-radius: 13px;
-    padding: 22px;
-    box-shadow: var(--ps-shadow);
-}
-
-.admin-slot {
-    border-radius: 9px;
-    padding: 12px;
-    margin: 8px;
-}
-
-/* LOGIN AND SIGNUP */
-
-.login-section {
-    min-height: 100vh;
-    background: var(--ps-bg);
-}
-
-.login-navbar {
-    background: var(--ps-navy);
-    padding: 16px 5%;
-}
-
-.login-main {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 35px;
-    padding: 45px 6%;
-}
-
-.login-visual,
-.login-form-section {
-    width: 100%;
-}
-
-.redesigned-login-box {
-    background: white;
-    border: 1px solid var(--ps-border);
-    border-radius: 18px;
-    padding: 32px;
-    box-shadow: var(--ps-shadow);
-    max-width: 480px;
-    width: 100%;
-    margin: auto;
-}
-
-.login-input-group {
-    margin-bottom: 18px;
-}
-
-.login-input-group input {
-    width: 100%;
-}
-
-.login-benefits {
-    color: var(--ps-muted);
-    line-height: 2;
-}
-
-.create-account-btn {
-    background: var(--ps-navy);
-    color: white;
-    border: none;
-    border-radius: 9px;
-    padding: 12px 20px;
-}
-
-/* QR TICKET */
-
-.parksmart-qr-ticket {
-    background: white;
-    border: 1px solid var(--ps-border);
-    border-radius: 15px;
-    padding: 25px;
-    max-width: 600px;
-    margin: 25px auto;
-    box-shadow: var(--ps-shadow);
-}
-
-.vehicle-selection,
-.vehicle-number {
-    margin: 15px 0;
-}
-
-.ticket-actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-/* THEME TOGGLE */
-
-.theme-toggle {
-    border-radius: 9px;
-    padding: 9px 14px;
-    border: 1px solid rgba(255,255,255,0.25);
-    background: transparent;
-    color: white;
-}
-
-/* FOOTER */
-
-footer {
-    background: var(--ps-navy);
-    color: white;
-    padding: 30px 5%;
-    text-align: center;
-}
-
-footer p {
-    color: #dce8f5;
-}
-
-/* LIGHT MODE */
-
-body.light-mode {
-    background: #f3f6fa;
-    color: var(--ps-text);
-}
-
-body.light-mode .parking-dashboard {
-    background: #f8fafc;
-}
-
-body.light-mode .stat-card,
-body.light-mode .location-card,
-body.light-mode .history-card,
-body.light-mode .admin-card,
-body.light-mode .booking-info,
-body.light-mode .booking-details,
-body.light-mode .fee-calculator,
-body.light-mode .redesigned-login-box,
-body.light-mode .parksmart-qr-ticket {
-    background: white;
-    color: var(--ps-text);
-    border-color: var(--ps-border);
-}
-
-body.light-mode h1,
-body.light-mode h2,
-body.light-mode h3,
-body.light-mode h4 {
-    color: var(--ps-navy);
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 900px) {
-    .hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 55px 6%;
-    }
-
-    .hero-image {
-        max-width: 350px;
-    }
-
-    .login-main {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-    .navbar {
-        flex-direction: column;
-        padding: 15px;
-    }
-
-    .nav-links {
-        gap: 6px;
-    }
-
-    .nav-links a,
-    .nav-btn {
-        font-size: 12px;
-        padding: 8px;
-    }
-
-    .hero {
-        padding: 40px 5%;
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-
-    .stats {
-        grid-template-columns: 1fr 1fr;
-        padding: 22px 4%;
-        gap: 12px;
-    }
-
-    .stat-card {
-        padding: 16px 10px;
-    }
-
-    .parking-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 9px;
-    }
-
-    .slot {
-        min-height: 58px;
-        font-size: 13px;
-    }
-
-    .about,
-    .location-section,
-    .booking-history,
-    .parking-dashboard,
-    .admin-dashboard {
-        padding: 30px 4%;
-    }
-
-    .dashboard-heading h2,
-    .location-heading h2,
-    .history-heading h2,
-    .admin-heading h2 {
-        font-size: 23px;
-    }
-
-    .redesigned-login-box {
-        padding: 22px;
-    }
-
-    .ticket-actions {
-        flex-direction: column;
-    }
-
-    .ticket-actions button {
-        width: 100%;
-    }
-}
-
-/* PARKSMART NAVBAR ALIGNMENT FIX */
-
-@media (min-width: 1100px) {
-    .navbar {
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 12px 3%;
-    }
-
-    .logo {
-        font-size: 21px;
-        white-space: nowrap;
-    }
-
-    .nav-links {
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
-        justify-content: center;
-        gap: 3px;
-        min-width: 0;
-    }
-
-    .nav-links a,
-    .nav-btn {
-        font-size: 13px;
-        padding: 8px 9px;
-        white-space: nowrap;
-    }
-
-    .navbar button {
-        font-size: 13px;
-        padding: 10px 13px;
-        white-space: nowrap;
-    }
-}
-
-/* ===== PARKSMART FINAL NAVBAR LAYOUT ===== */
-
-.navbar {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px 16px !important;
-    padding: 15px 4% !important;
-}
-
-/* Brand */
-.navbar .logo {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    margin: 0;
-}
-
-/* Navigation links - keep together in first row */
-.navbar .nav-links {
-    flex: 1 1 750px;
-    min-width: 0;
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.navbar .nav-links li {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.navbar .nav-links a {
-    display: block;
-    white-space: nowrap;
-    font-size: 13px;
-    padding: 9px 8px;
-    text-decoration: none;
-}
-
-/* Action buttons and Firebase welcome/logout */
-.navbar > a,
-.navbar > button,
-.navbar > div:not(.logo),
-.navbar > span {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    margin: 0;
-}
-
-.navbar .nav-btn,
-.navbar .theme-toggle {
-    padding: 11px 17px;
-    border-radius: 10px;
-    font-size: 14px;
-}
-
-/* Smaller screens */
-@media (max-width: 1100px) {
-    .navbar {
-        justify-content: center !important;
-    }
-
-    .navbar .nav-links {
-        flex: 1 1 100%;
-        flex-wrap: wrap !important;
-        justify-content: center;
-    }
-}
-
-@media (max-width: 600px) {
-    .navbar .nav-links a {
-        font-size: 12px;
-        padding: 7px;
-    }
-
-    .navbar > a,
-    .navbar > button {
-        font-size: 12px;
-    }
-}
-
-/* PARKSMART NAVBAR USER ACTIONS */
-
-.navbar {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 12px 18px !important;
-}
-
-.navbar .logo {
-    margin-right: auto;
-}
-
-.navbar .nav-links {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    margin: 0;
-    padding: 0;
-}
-
-.navbar .nav-user-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    flex: 0 0 100%;
-    padding: 5px 0;
-}
-
-#welcomeUser {
-    background: #0d9488;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 25px;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-#logoutBtn {
-    background: #e11d48;
-    color: white;
-    border: none;
-    padding: 11px 22px;
-    border-radius: 9px;
-    font-weight: 600;
-}
-
-#logoutBtn:hover {
-    background: #be123c;
-}
-
-/* ===== FINAL PARKSMART NAVBAR GRID FIX ===== */
-
-@media (min-width: 1200px) {
-
-    .navbar {
-        display: grid !important;
-        grid-template-columns: 190px minmax(0, 1fr) auto auto auto;
-        grid-template-areas:
-            "logo links find login theme"
-            ". user user user user";
-        align-items: center;
-        justify-content: stretch !important;
-        gap: 12px 10px !important;
-        padding: 14px 3% !important;
-    }
-
-    .navbar .logo {
-        grid-area: logo;
-        margin: 0;
-    }
-
-    .navbar .nav-links {
-        grid-area: links;
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        justify-content: center;
-        align-items: center;
-        gap: 2px;
-        min-width: 0;
-        margin: 0;
-        padding: 0;
-    }
-
-    .navbar .nav-links li {
-        flex: 0 0 auto;
-    }
-
-    .navbar .nav-links a {
-        font-size: 12px;
-        padding: 8px 6px;
-        white-space: nowrap;
-    }
-
-    .navbar > a.nav-btn:nth-of-type(1) {
-        grid-area: find;
-    }
-
-    .navbar > a.nav-btn:nth-of-type(2) {
-        grid-area: login;
-    }
-
-    .navbar > .theme-toggle {
-        grid-area: theme;
-    }
-
-    .navbar .nav-user-actions {
-        grid-area: user;
-        display: flex !important;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 12px;
-        width: 100%;
-        padding: 5px 0;
-    }
-}
-
-/* Tablet and mobile */
-@media (max-width: 1199px) {
-    .navbar {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        justify-content: center !important;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .navbar .nav-links {
-        flex: 1 1 100%;
-        flex-wrap: wrap !important;
-        justify-content: center;
-    }
-
-    .navbar .nav-user-actions {
-        flex: 1 1 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-}
-
-/* HERO CARD TEXT VISIBILITY FIX */
-
-.hero-image h3 {
-    color: #ffffff !important;
-    font-size: 23px;
-    font-weight: 700;
-}
-
-.hero-image p {
-    color: #12d6bd !important;
-}
-
-.hero-image {
-    color: #ffffff;
-}
-
-/* =================================
-   PARKSMART - PARKING DASHBOARD
-================================= */
-
-.parking-dashboard {
-    padding: 75px 7%;
-    background: #f4f8fc !important;
-    color: #10213d;
-}
-
-.dashboard-heading {
-    text-align: center;
-    max-width: 750px;
-    margin: 0 auto 35px;
-}
-
-.dashboard-heading h2 {
-    color: #10213d !important;
-    font-size: 38px;
-    font-weight: 800;
-    margin: 12px 0;
-}
-
-.dashboard-heading > p:last-child {
-    color: #64748b;
-    font-size: 16px;
-}
-
-.parking-legend {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 28px;
-    margin: 30px auto;
-    color: #263852;
-    font-weight: 600;
-}
-
-.slot-filters {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 30px auto;
-}
-
-.slot-filters button {
-    padding: 12px 25px;
-    border: 1px solid #d5e1ee;
-    border-radius: 10px;
-    background: #ffffff;
-    color: #10213d;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.25s ease;
-}
-
-.slot-filters button:hover,
-.slot-filters button:focus {
-    background: #00bfa6;
-    border-color: #00bfa6;
-    color: #ffffff;
-}
-
-/* Parking slot grid */
-
-.parking-grid {
-    width: 100%;
-    max-width: 900px;
-    margin: 35px auto 40px;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.parking-grid .slot {
-    min-height: 85px;
-    border-radius: 14px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-    font-family: inherit;
-    font-size: 17px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.parking-grid .slot:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 18px rgba(16, 33, 61, 0.12);
-}
-
-.parking-grid .slot.available {
-    background: #dcf8f1 !important;
-    border: 2px solid #8de0cb !important;
-    color: #087f6b !important;
-}
-
-.parking-grid .slot.occupied {
-    background: #ffe7e7 !important;
-    border: 2px solid #ffc1c1 !important;
-    color: #c03939 !important;
-    cursor: not-allowed;
-}
-
-.parking-grid .slot.selected {
-    background: #dceaff !important;
-    border: 2px solid #4385e8 !important;
-    color: #1754a5 !important;
-    box-shadow: 0 0 0 3px rgba(67, 133, 232, 0.12);
-}
-
-/* Booking information */
-
-.booking-info {
-    max-width: 1000px;
-    margin: 45px auto 0;
-    padding: 30px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-    background: #ffffff;
-    border: 1px solid #e1eaf2;
-    border-radius: 20px;
-    box-shadow: 0 12px 35px rgba(16, 33, 61, 0.07);
-}
-
-.fee-calculator,
-.vehicle-selection {
-    padding: 24px;
-    background: #f4f8fc;
-    border: 1px solid #e1eaf2;
-    border-radius: 15px;
-}
-
-.fee-calculator h3,
-.vehicle-selection h3 {
-    color: #10213d;
-    margin: 0 0 18px;
-}
-
-.fee-calculator label,
-.vehicle-number label {
-    display: block;
-    margin-bottom: 10px;
-    color: #475569;
-    font-weight: 600;
-}
-
-.fee-calculator select,
-.vehicle-selection select,
-.vehicle-number input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd8e6;
-    border-radius: 9px;
-    background: #ffffff;
-    color: #10213d;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-}
-
-.fee-calculator select:focus,
-.vehicle-selection select:focus,
-.vehicle-number input:focus {
-    border-color: #00bfa6;
-    box-shadow: 0 0 0 3px rgba(0, 191, 166, 0.12);
-}
-
-#feeAmount {
-    margin-top: 20px;
-    color: #008d7b;
-}
-
-.vehicle-number {
-    margin-top: 20px;
-}
-
-#bookingMessage {
-    grid-column: 1 / -1;
-    text-align: center;
-    color: #10213d;
-}
-
-#bookBtn {
-    grid-column: 1 / -1;
-    justify-self: center;
-    min-width: 220px;
-}
-
-.booking-details {
-    grid-column: 1 / -1;
-}
-
-.cancel-booking-btn {
-    grid-column: 1 / -1;
-    justify-self: center;
-}
-
-/* Mobile responsive */
-
-@media (max-width: 700px) {
-    .parking-dashboard {
-        padding: 50px 5%;
-    }
-
-    .dashboard-heading h2 {
-        font-size: 29px;
-    }
-
-    .parking-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .parking-grid .slot {
-        min-height: 70px;
-        font-size: 14px;
-    }
-
-    .booking-info {
-        grid-template-columns: 1fr;
-        padding: 18px;
-    }
-
-    .fee-calculator,
-    .vehicle-selection {
-        padding: 18px;
-    }
-}
-
-@media (max-width: 400px) {
-    .parking-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .slot-filters button {
-        padding: 10px 15px;
-    }
-}
-
-/* =====================================
-   PARKSMART - NAVY BLUE + TEAL THEME
-   PARKING SECTION REDESIGN
-===================================== */
-
-.parking-dashboard {
-    background: linear-gradient(135deg, #101d38, #19375a);
-    color: #ffffff;
-    padding: 85px 6%;
-}
-
-.parking-dashboard .dashboard-heading h2 {
-    color: #ffffff;
-    font-size: 38px;
-    font-weight: 800;
-}
-
-.parking-dashboard .dashboard-heading > p:last-child {
-    color: #c5d5e8;
-}
-
-.parking-dashboard .tagline {
-    color: #00d6b2;
-    letter-spacing: 2px;
-}
-
-.parking-dashboard .parking-legend {
-    color: #e5edf7;
-    margin: 35px 0;
-}
-
-.parking-dashboard .slot-filters {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin: 30px 0 40px;
-}
-
-.parking-dashboard .slot-filters button {
-    background: #203b5c;
-    color: #ffffff;
-    border: 1px solid #3c5c7d;
-    border-radius: 12px;
-    padding: 13px 28px;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.25s ease;
-}
-
-.parking-dashboard .slot-filters button:hover {
-    background: #00bfa5;
-    color: #10243e;
-    border-color: #00d6b2;
-    transform: translateY(-2px);
-}
-
-/* Parking slot grid - preserve responsive layout */
-.parking-dashboard .parking-grid {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto 45px;
-    gap: 22px;
-}
-
-/* Available slots */
-.parking-dashboard .slot.available {
-    background: #d9f8f0;
-    color: #087c6c;
-    border: 2px solid #55d6bd;
-    border-radius: 18px;
-    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.12);
-    transition: 0.25s ease;
-}
-
-.parking-dashboard .slot.available:hover {
-    background: #baf3e6;
-    transform: translateY(-4px);
-    box-shadow: 0 10px 22px rgba(0, 214, 178, 0.18);
-}
-
-/* Occupied slots */
-.parking-dashboard .slot.occupied {
-    background: #ffe4e7;
-    color: #b42335;
-    border: 2px solid #ff9da9;
-    border-radius: 18px;
-}
-
-/* Selected slot */
-.parking-dashboard .slot.selected {
-    background: #dceaff;
-    color: #1455a0;
-    border: 3px solid #4285e8;
-    border-radius: 18px;
-    box-shadow: 0 0 0 4px rgba(66, 133, 232, 0.18);
-}
-
-/* Booking panel */
-.parking-dashboard .booking-info {
-    max-width: 1050px;
-    margin: 45px auto 0;
-    padding: 35px;
-    background: #ffffff;
-    color: #172b49;
-    border: 1px solid #dce5ef;
-    border-radius: 22px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
-}
-
-/* Fee calculator and vehicle card */
-.parking-dashboard .fee-calculator,
-.parking-dashboard .vehicle-selection {
-    background: #f1f8fc;
-    border: 1px solid #d9e7ef;
-    border-radius: 16px;
-    padding: 25px;
-    margin-bottom: 22px;
-}
-
-.parking-dashboard .booking-info h3 {
-    color: #172b49;
-}
-
-.parking-dashboard .booking-info label {
-    color: #40536c;
-    font-weight: 600;
-}
-
-.parking-dashboard .booking-info select,
-.parking-dashboard .booking-info input {
-    width: 100%;
-    padding: 13px 15px;
-    margin-top: 10px;
-    border: 1px solid #cbd8e5;
-    border-radius: 10px;
-    background: #ffffff;
-    color: #172b49;
-    font-family: inherit;
-    font-size: 14px;
-}
-
-.parking-dashboard .booking-info select:focus,
-.parking-dashboard .booking-info input:focus {
-    outline: none;
-    border-color: #00bfa5;
-    box-shadow: 0 0 0 3px rgba(0, 191, 165, 0.13);
-}
-
-.parking-dashboard #bookingMessage {
-    color: #087c6c;
-    margin: 22px 0;
-}
-
-.parking-dashboard #bookBtn {
-    background: #00bfa5;
-    color: #10243e;
-    border: none;
-    border-radius: 12px;
-    padding: 15px 28px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.parking-dashboard #bookBtn:hover:not(:disabled) {
-    background: #00d6b2;
-    transform: translateY(-2px);
-}
-
-.parking-dashboard #bookBtn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-}
-
-.parking-dashboard .booking-details {
-    color: #172b49;
-}
-
-.parking-dashboard .cancel-booking-btn {
-    border-radius: 10px;
-    padding: 12px 22px;
-}
-
-/* Mobile layout */
-@media (max-width: 768px) {
-    .parking-dashboard {
-        padding: 60px 18px;
-    }
-
-    .parking-dashboard .dashboard-heading h2 {
-        font-size: 29px;
-    }
-
-    .parking-dashboard .slot-filters button {
-        padding: 11px 17px;
-    }
-
-    .parking-dashboard .booking-info {
-        padding: 20px;
-    }
-}
-
-/* ===== PARKING LOCATION SECTION REDESIGN ===== */
-
-.location-section {
-    padding: 85px 6%;
-    background: #f4f8fc;
-}
-
-.location-heading {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.location-heading h2 {
-    color: #10213d;
-    font-size: 36px;
-    font-weight: 800;
-    margin-bottom: 12px;
-}
-
-.location-heading > p:last-child {
-    color: #64748b;
-    font-size: 17px;
-}
-
-.location-search {
-    width: 100%;
-    max-width: 780px;
-    margin: 0 auto 38px;
-    display: flex;
-    align-items: stretch;
-    gap: 14px;
-}
-
-.location-search input {
-    flex: 1;
-    min-width: 0;
-    height: 58px;
-    padding: 0 20px;
-    border: 2px solid #dce5ef;
-    border-radius: 12px;
-    font-size: 16px;
-    outline: none;
-}
-
-.location-search input:focus {
-    border-color: #00bfa6;
-}
-
-.location-search button {
-    min-width: 125px;
-    border: none;
-    border-radius: 12px;
-    background: #00bfa6;
-    color: #ffffff;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.location-results {
-    width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    align-items: stretch;
-}
-
-.location-card {
-    min-width: 0;
-    min-height: 270px;
-    padding: 28px;
-    background: #ffffff;
-    border: 1px solid #e1e9f0;
-    border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(16, 33, 61, 0.06);
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.location-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 14px 30px rgba(16, 33, 61, 0.12);
-}
-
-.location-card h3 {
-    color: #10213d;
-    font-size: 21px;
-    margin-bottom: 14px;
-}
-
-.location-card p {
-    color: #64748b;
-    line-height: 1.6;
-    margin-bottom: 12px;
-}
-
-.location-card button {
-    margin-top: auto;
-    align-self: flex-start;
-    padding: 13px 20px;
-    border: none;
-    border-radius: 10px;
-    background: #10213d;
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.location-card button:hover {
-    background: #00a991;
-}
-
-/* Tablet */
-@media (max-width: 900px) {
-    .location-results {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .location-section {
-        padding: 60px 5%;
-    }
-
-    .location-heading h2 {
-        font-size: 27px;
-    }
-
-    .location-search {
-        flex-direction: column;
-    }
-
-    .location-search button {
-        min-height: 50px;
-    }
-
-    .location-results {
-        grid-template-columns: 1fr;
-    }
-
-    .location-card {
-        min-height: 230px;
-    }
-}
-
-/* FINAL LOCATION CARD ALIGNMENT FIX */
-
-section.location-section .location-results {
-    width: 100% !important;
-    max-width: 1120px !important;
-    margin: 35px auto 0 !important;
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 24px !important;
-    justify-content: center !important;
-    align-items: stretch !important;
-}
-
-section.location-section .location-card {
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 270px !important;
-    box-sizing: border-box !important;
-}
-
-@media (max-width: 900px) {
-    section.location-section .location-results {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-}
-
-@media (max-width: 600px) {
-    section.location-section .location-results {
-        grid-template-columns: 1fr !important;
-    }
-}
-
-/* =====================================
-   PARKSMART - CORPORATE EDITION
-   Midnight Navy + Professional Teal
-===================================== */
-
-:root {
-    --ps-navy: #142B43;
-    --ps-teal: #287C83;
-    --ps-mist: #EAF0F4;
-    --ps-white: #FFFFFF;
-    --ps-graphite: #344454;
-    --ps-green: #25845A;
-    --ps-red: #C45158;
-    --ps-gold: #C6A76B;
-    --ps-border: #DCE4EA;
-}
-
-/* Global */
-body {
-    background: var(--ps-mist) !important;
-    color: var(--ps-graphite) !important;
-    font-family: "Poppins", sans-serif;
-}
-
-/* Navigation */
-.navbar {
-    background: var(--ps-navy) !important;
-    box-shadow: 0 4px 18px rgba(20, 43, 67, 0.12);
+.navbar,
+header.navbar {
+    background: var(--brand-primary) !important;
+    color: white !important;
 }
 
+.navbar .logo,
+.navbar .nav-links a,
 .navbar a {
-    color: var(--ps-white) !important;
+    color: white !important;
 }
 
-.navbar a:hover {
-    color: #8ED1CC !important;
+.logo span,
+.nav-links a:hover {
+    color: var(--brand-accent) !important;
 }
 
-/* Hero */
+/* NAV BUTTONS */
+.nav-btn,
+.theme-toggle {
+    background: var(--brand-secondary) !important;
+    color: white !important;
+    border-color: transparent !important;
+}
+
+/* HERO */
 .hero {
     background: linear-gradient(
         120deg,
         #142B43,
-        #20546A
+        #244B61
     ) !important;
-    color: var(--ps-white) !important;
+    color: white !important;
 }
 
 .hero h1,
 .hero h2,
-.hero p {
-    color: var(--ps-white) !important;
+.hero-image h3 {
+    color: white !important;
 }
 
-/* Sections */
-section {
-    scroll-margin-top: 90px;
+.hero h1 span,
+.tagline,
+.hero-image p {
+    color: #9BD4CD !important;
+}
+
+.hero-text {
+    color: #D8E3EA !important;
+}
+
+/* GENERAL SECTIONS */
+.stats,
+.about,
+.location-section,
+.booking-history {
+    background: var(--page-background) !important;
+}
+
+.parking-dashboard {
+    background: #EAF0F4 !important;
 }
 
 section h2,
 section h3 {
-    color: var(--ps-navy);
+    color: var(--brand-primary);
 }
 
-/* Dashboard and Cards */
-.stats-card,
+/* WHITE CARDS */
 .stat-card,
 .location-card,
-.booking-card,
-.admin-card,
 .history-card,
-.info-card {
-    background: var(--ps-white) !important;
-    border: 1px solid var(--ps-border);
-    border-radius: 14px;
-    box-shadow: 0 5px 18px rgba(20, 43, 67, 0.06);
+.booking-details,
+.fee-calculator,
+.booking-info,
+.admin-card,
+.redesigned-login-box,
+.parksmart-qr-ticket {
+    background: var(--card-background) !important;
+    color: var(--main-text) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: 0 6px 22px rgba(20, 43, 67, 0.07) !important;
 }
 
-/* Parking Dashboard */
-#parking {
-    background: var(--ps-mist);
+.stat-card h2,
+.history-card h3,
+.fee-calculator h3 {
+    color: var(--brand-secondary) !important;
 }
 
-#parking .parking-grid,
-#parkingGrid {
-    gap: 16px;
+/* PARKING DASHBOARD */
+.dashboard-heading h2,
+.location-heading h2,
+.history-heading h2 {
+    color: var(--brand-primary) !important;
 }
 
-/* Parking Slots */
-.parking-slot {
-    border-radius: 10px !important;
-    font-weight: 600;
-    transition: 0.2s ease;
+.parking-legend {
+    color: var(--main-text) !important;
 }
 
-.parking-slot.available,
+/* AVAILABLE SLOTS */
 .slot.available {
-    background: #E3F3EA !important;
-    color: var(--ps-green) !important;
-    border: 1px solid #A9D6BB !important;
+    background: #E2F2E9 !important;
+    color: #23764E !important;
+    border: 2px solid #A8D2B8 !important;
 }
 
-.parking-slot.occupied,
+/* OCCUPIED SLOTS */
 .slot.occupied {
-    background: #F9E7E8 !important;
-    color: var(--ps-red) !important;
-    border: 1px solid #E8B8BC !important;
+    background: #F8E7E8 !important;
+    color: #B3444C !important;
+    border: 2px solid #E7B9BD !important;
 }
 
-.parking-slot.selected,
+/* SELECTED SLOT */
 .slot.selected {
-    background: var(--ps-teal) !important;
-    color: var(--ps-white) !important;
-    border: 2px solid var(--ps-navy) !important;
+    background: #DCEBFA !important;
+    color: #245A91 !important;
+    border: 2px solid #6395C5 !important;
+    outline: none !important;
 }
 
-/* Buttons */
-button,
-.btn,
-.primary-btn {
-    border-radius: 9px;
-    transition: all 0.2s ease;
-}
-
-button[type="submit"],
+/* PRIMARY BUTTONS */
+.primary-btn,
 #bookBtn,
-.primary-btn {
-    background: var(--ps-teal) !important;
-    color: var(--ps-white) !important;
+.login-submit-btn,
+.location-search button {
+    background: var(--brand-secondary) !important;
+    color: white !important;
     border: none !important;
 }
 
-button:hover,
-.btn:hover {
-    filter: brightness(0.95);
+.primary-btn:hover,
+#bookBtn:hover:not(:disabled),
+.location-search button:hover {
+    background: var(--brand-primary) !important;
 }
 
-/* Forms */
+/* FILTER BUTTONS */
+.slot-filters button {
+    background: white !important;
+    color: var(--brand-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.slot-filters button:hover,
+.slot-filters button:focus {
+    background: var(--brand-secondary) !important;
+    color: white !important;
+}
+
+/* INPUTS */
 input,
 select,
 textarea {
-    background: var(--ps-white) !important;
-    color: var(--ps-graphite) !important;
-    border: 1px solid var(--ps-border) !important;
-    border-radius: 8px !important;
+    background: white !important;
+    color: var(--main-text) !important;
+    border: 1px solid var(--border-color) !important;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    outline: none;
-    border-color: var(--ps-teal) !important;
-    box-shadow: 0 0 0 3px rgba(40, 124, 131, 0.12);
+    border-color: var(--brand-secondary) !important;
+    box-shadow: 0 0 0 3px rgba(40,124,131,0.12) !important;
 }
 
-/* Location Cards */
-.location-card {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* LOCATION CARDS */
+.location-card h3 {
+    color: var(--brand-primary) !important;
 }
 
-.location-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(20, 43, 67, 0.10);
+.location-card p {
+    color: var(--muted-text) !important;
 }
 
-/* Booking Panel */
-#bookingDetails {
-    background: var(--ps-white);
-    border-radius: 14px;
-    border: 1px solid var(--ps-border);
-    padding: 22px;
+.location-card button {
+    background: var(--brand-primary) !important;
+    color: white !important;
 }
 
-/* Footer */
+/* ADMIN */
+.admin-dashboard {
+    background: var(--brand-primary) !important;
+    color: white !important;
+}
+
+.admin-dashboard h2,
+.admin-dashboard h3 {
+    color: white !important;
+}
+
+.admin-card {
+    background: #FFFFFF !important;
+}
+
+.admin-card h3 {
+    color: var(--brand-secondary) !important;
+}
+
+.admin-slot {
+    background: #24445E !important;
+    color: white !important;
+}
+
+.admin-slot button {
+    background: var(--brand-secondary) !important;
+    color: white !important;
+}
+
+/* LOGIN AND SIGNUP */
+.login-section,
+.parksmart-login-page {
+    background: var(--page-background) !important;
+    color: var(--main-text) !important;
+}
+
+.login-navbar {
+    background: var(--brand-primary) !important;
+    border-bottom: 2px solid var(--brand-secondary) !important;
+}
+
+.login-logo span,
+.visual-content h1 span,
+.visual-content h2 span {
+    color: var(--brand-accent) !important;
+}
+
+.redesigned-login-box {
+    background: white !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: 0 12px 35px rgba(20,43,67,0.10) !important;
+}
+
+.redesigned-login-box h1 {
+    color: var(--brand-primary) !important;
+}
+
+.login-subtitle {
+    color: var(--muted-text) !important;
+}
+
+.login-input-group {
+    background: white !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.login-input-group input {
+    color: var(--main-text) !important;
+}
+
+.login-input-group input::placeholder {
+    color: var(--muted-text) !important;
+}
+
+.login-submit-btn,
+.create-account-btn {
+    background: var(--brand-secondary) !important;
+    color: white !important;
+    border-color: var(--brand-secondary) !important;
+}
+
+/* VEHICLE SELECTION */
+.vehicle-selection {
+    background: #F3F6F8 !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.vehicle-selection h3,
+.vehicle-number label {
+    color: var(--brand-primary) !important;
+}
+
+/* QR TICKET */
+.parksmart-qr-ticket {
+    background: white !important;
+    color: var(--main-text) !important;
+}
+
+.parksmart-qr-ticket h3 {
+    color: var(--brand-primary) !important;
+}
+
+.ticket-actions button {
+    background: var(--brand-secondary) !important;
+    color: white !important;
+}
+
+/* CANCEL BUTTON */
+.cancel-booking-btn,
+#logoutBtn {
+    background: var(--danger) !important;
+    color: white !important;
+}
+
+/* FOOTER */
 footer {
-    background: var(--ps-navy) !important;
-    color: var(--ps-white) !important;
+    background: var(--brand-primary) !important;
+    color: white !important;
 }
 
+footer p,
 footer a {
-    color: #8ED1CC !important;
+    color: #D8E3EA !important;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .navbar {
-        padding: 12px;
-    }
+/* WELCOME MESSAGE */
+#welcomeUser {
+    background: var(--brand-secondary) !important;
+    color: white !important;
+}
 
+/* LIGHT MODE */
+body.light-mode {
+    background: var(--page-background) !important;
+    color: var(--main-text) !important;
+}
+
+body.light-mode .hero,
+body.light-mode .navbar,
+body.light-mode footer {
+    background: var(--brand-primary) !important;
+    color: white !important;
+}
+
+body.light-mode .admin-dashboard {
+    background: #EAF0F4 !important;
+    color: var(--main-text) !important;
+}
+
+body.light-mode .admin-dashboard h2 {
+    color: var(--brand-primary) !important;
+}
+
+/* RESPONSIVE */
+@media(max-width: 600px) {
     .hero {
-        padding: 55px 18px;
+        background: linear-gradient(
+            120deg,
+            #142B43,
+            #244B61
+        ) !important;
     }
 
-    #parkingGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .location-card,
+    .stat-card {
+        background: white !important;
     }
 }
-
