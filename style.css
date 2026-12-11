@@ -2408,3 +2408,19 @@ body.light-mode h4 {
         gap: 10px;
     }
 }
+
+/* HERO CARD TEXT VISIBILITY FIX */
+
+.hero-image h3 {
+    color: #ffffff !important;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.hero-image p {
+    color: #12d6bd !important;
+}
+
+.hero-image {
+    color: #ffffff;
+}
