@@ -1668,3 +1668,346 @@ body.light-mode .admin-dashboard {
     }
 }
 
+
+/* =====================================
+   PARKSMART - VIBGYOR RAINBOW THEME
+   ===================================== */
+
+:root {
+    --navy: #30205B;
+    --navy-light: #49317D;
+    --teal: #4169E1;
+    --teal-dark: #6545B5;
+
+    --white: #FFFFFF;
+    --background: #F8F5FF;
+    --text: #30264A;
+    --muted: #77718A;
+    --border: #E5DDF5;
+
+    --danger: #E53935;
+    --success: #2EAD65;
+
+    --v-red: #FF4B5C;
+    --v-orange: #FF922B;
+    --v-yellow: #FFD43B;
+    --v-green: #38B76B;
+    --v-blue: #3985E8;
+    --v-indigo: #5146C8;
+    --v-violet: #9146C8;
+
+    --rainbow: linear-gradient(
+        90deg,
+        #FF4B5C,
+        #FF922B,
+        #FFD43B,
+        #38B76B,
+        #3985E8,
+        #5146C8,
+        #9146C8
+    );
+}
+
+/* PAGE BACKGROUND */
+
+body {
+    background: #F8F5FF;
+    color: var(--text);
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #30205B;
+    border-bottom: 4px solid transparent;
+    border-image: var(--rainbow) 1;
+}
+
+.logo {
+    color: #FFFFFF;
+}
+
+.nav-links a {
+    color: #FFFFFF;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #FFD43B;
+}
+
+/* HERO SECTION */
+
+.hero {
+    background:
+        linear-gradient(
+            120deg,
+            rgba(48, 32, 91, 0.96),
+            rgba(81, 70, 200, 0.90),
+            rgba(145, 70, 200, 0.85)
+        );
+    color: #FFFFFF;
+}
+
+.hero h1 span {
+    background: var(--rainbow);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* BUTTONS */
+
+.primary-btn,
+.signup-btn {
+    background: var(--rainbow);
+    background-size: 200% auto;
+    color: #FFFFFF;
+    border: none;
+    transition: 0.4s ease;
+}
+
+.primary-btn:hover,
+.signup-btn:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+}
+
+.login-btn {
+    color: #FFFFFF;
+    border: 1px solid #FFFFFF;
+}
+
+.login-btn:hover {
+    background: #FFFFFF;
+    color: #5146C8;
+}
+
+/* SECTION HEADINGS */
+
+.tagline {
+    color: #6545B5;
+    font-weight: 700;
+}
+
+.section-heading h2,
+.history-heading h2,
+.admin-heading h2 {
+    color: #30205B;
+}
+
+/* STATISTICS CARDS */
+
+.stat-card:nth-child(1) {
+    border-top: 5px solid #FF4B5C;
+}
+
+.stat-card:nth-child(2) {
+    border-top: 5px solid #38B76B;
+}
+
+.stat-card:nth-child(3) {
+    border-top: 5px solid #3985E8;
+}
+
+.stat-card h2 {
+    color: #6545B5;
+}
+
+/* PARKING SECTION */
+
+.parking-section {
+    background: #F1ECFF;
+}
+
+.filter-buttons button {
+    border: 1px solid #6545B5;
+    color: #5146C8;
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover {
+    background: #6545B5;
+    color: #FFFFFF;
+}
+
+/* PARKING SLOT COLORS */
+
+.slot.available {
+    background: #D9F8E5;
+    border: 2px solid #38B76B;
+    color: #187A43;
+}
+
+.slot.occupied {
+    background: #FFE0E0;
+    border: 2px solid #FF4B5C;
+    color: #C62828;
+}
+
+.slot.selected {
+    background: #E5DDFF;
+    border: 2px solid #9146C8;
+    color: #5146C8;
+}
+
+/* BOOKING FORM */
+
+.booking-form {
+    background: #FFFFFF;
+    border: 2px solid #E5DDF5;
+    border-top: 5px solid #9146C8;
+}
+
+.booking-form h3 {
+    color: #30205B;
+}
+
+.fee-display h2 {
+    color: #38A86A;
+}
+
+/* LOCATION CARDS */
+
+.location-section {
+    background: #FFFFFF;
+}
+
+.location-card {
+    background: #FFFFFF;
+    border: 1px solid #E5DDF5;
+    border-top: 4px solid #5146C8;
+    border-radius: 15px;
+    transition: 0.3s ease;
+}
+
+.location-card:nth-child(7n+1) {
+    border-top-color: #FF4B5C;
+}
+
+.location-card:nth-child(7n+2) {
+    border-top-color: #FF922B;
+}
+
+.location-card:nth-child(7n+3) {
+    border-top-color: #FFD43B;
+}
+
+.location-card:nth-child(7n+4) {
+    border-top-color: #38B76B;
+}
+
+.location-card:nth-child(7n+5) {
+    border-top-color: #3985E8;
+}
+
+.location-card:nth-child(7n+6) {
+    border-top-color: #5146C8;
+}
+
+.location-card:nth-child(7n) {
+    border-top-color: #9146C8;
+}
+
+.location-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(81, 70, 200, 0.13);
+}
+
+.location-icon {
+    color: #6545B5;
+}
+
+/* BOOKING HISTORY */
+
+.booking-history {
+    background: #F1ECFF;
+}
+
+.history-card,
+.booking-history-item {
+    background: #FFFFFF;
+    border-left: 5px solid #6545B5;
+    border-radius: 12px;
+}
+
+/* ADMIN DASHBOARD */
+
+.admin-dashboard {
+    background: #FFFFFF;
+}
+
+.admin-card:nth-child(1) {
+    border-top: 5px solid #FF4B5C;
+}
+
+.admin-card:nth-child(2) {
+    border-top: 5px solid #38B76B;
+}
+
+.admin-card:nth-child(3) {
+    border-top: 5px solid #3985E8;
+}
+
+.admin-card h3 {
+    color: #6545B5;
+}
+
+/* ABOUT SECTION */
+
+.about-section {
+    background: #F8F5FF;
+}
+
+.feature-card {
+    background: #FFFFFF;
+    border: 1px solid #E5DDF5;
+}
+
+.feature-card:nth-child(1) {
+    border-top: 5px solid #FF4B5C;
+}
+
+.feature-card:nth-child(2) {
+    border-top: 5px solid #38B76B;
+}
+
+.feature-card:nth-child(3) {
+    border-top: 5px solid #5146C8;
+}
+
+.feature-card h3 {
+    color: #30205B;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #30205B;
+    color: #FFFFFF;
+    border-top: 5px solid transparent;
+    border-image: var(--rainbow) 1;
+}
+
+/* FORM FIELDS */
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #6545B5;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(101, 69, 181, 0.13);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .hero {
+        background: linear-gradient(
+            135deg,
+            #30205B,
+            #5146C8,
+            #9146C8
+        );
+    }
+}
