@@ -1457,3 +1457,73 @@ body.light-mode .admin-dashboard {
         font-size: 13px;
     }
 }
+/* ==========================================
+   PARKSMART - PROFESSIONAL STATISTICS LAYOUT
+   ========================================== */
+
+.stats-container {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 25px;
+    width: 100%;
+    padding: 35px 7%;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.stat-card {
+    width: 100%;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 15px;
+    border: 1px solid #E1E8EF;
+    box-shadow: 0 5px 20px rgba(20, 43, 67, 0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(20, 43, 67, 0.12);
+}
+
+.stat-card h3 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #109889;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 15px;
+    color: #718096;
+    font-weight: 500;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        padding: 25px 5%;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+    .stats-container {
+        grid-template-columns: 1fr !important;
+        gap: 15px;
+        padding: 20px 5%;
+    }
+
+    .stat-card {
+        min-height: 125px;
+    }
+}
