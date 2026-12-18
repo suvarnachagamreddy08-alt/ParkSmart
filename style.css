@@ -2011,3 +2011,85 @@ textarea:focus {
         );
     }
 }
+/* LIGHT AND DARK MODE BUTTON */
+
+.theme-toggle {
+    padding: 10px 16px;
+    border: 1px solid #FFD43B;
+    border-radius: 25px;
+    background: transparent;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.theme-toggle:hover {
+    background: #FFD43B;
+    color: #30205B;
+}
+
+/* DARK MODE */
+
+body:not(.light-mode) {
+    background: #171326;
+    color: #F5F0FF;
+}
+
+body:not(.light-mode) .stats-container,
+body:not(.light-mode) .location-section,
+body:not(.light-mode) .admin-dashboard {
+    background: #211A35;
+}
+
+body:not(.light-mode) .parking-section,
+body:not(.light-mode) .booking-history,
+body:not(.light-mode) .about-section {
+    background: #19152B;
+}
+
+body:not(.light-mode) .stat-card,
+body:not(.light-mode) .location-card,
+body:not(.light-mode) .booking-form,
+body:not(.light-mode) .feature-card,
+body:not(.light-mode) .admin-card,
+body:not(.light-mode) .history-card,
+body:not(.light-mode) .booking-history-item {
+    background: #302747;
+    color: #FFFFFF;
+    border-color: #574477;
+}
+
+body:not(.light-mode) h2,
+body:not(.light-mode) h3,
+body:not(.light-mode) p {
+    color: inherit;
+}
+
+body:not(.light-mode) input,
+body:not(.light-mode) select {
+    background: #211A35;
+    color: white;
+    border-color: #705A91;
+}
+
+body:not(.light-mode) .section-heading h2,
+body:not(.light-mode) .history-heading h2,
+body:not(.light-mode) .admin-heading h2,
+body:not(.light-mode) .feature-card h3,
+body:not(.light-mode) .booking-form h3 {
+    color: #D9B8FF;
+}
+
+/* SMOOTH THEME TRANSITION */
+
+body,
+.stat-card,
+.location-card,
+.booking-form,
+.feature-card,
+.admin-card {
+    transition: background 0.3s ease, color 0.3s ease;
+}
