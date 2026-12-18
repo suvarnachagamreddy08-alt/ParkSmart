@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,362 +6,296 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ParkSmart | Smart Parking Management</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🅿️</text></svg>">
 </head>
-
 <body>
 
-<!-- ================= NAVBAR ================= -->
-
-<header class="navbar">
-
-    <a href="#home" class="logo">ParkSmart</a>
-
-    <nav class="main-navigation">
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#parking">Parking</a></li>
-            <li><a href="#locations">Locations</a></li>
-            <li><a href="#history">My Bookings</a></li>
-            <li><a href="profile.html">My Profile</a></li>
-            <li><a href="#admin">Admin</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-
-    <div class="nav-user-actions" id="navUserActions">
-        <a href="login.html" id="loginNavBtn">Login / Signup</a>
-
-        <a href="#parking" class="find-parking-btn">Find Parking</a>
-
-        <button id="themeToggle" class="theme-toggle" type="button">
-            ☀️ Light Mode
-        </button>
-    </div>
-
-</header>
-
-
-<!-- ================= HOME / HERO ================= -->
-
-<section class="hero" id="home">
-
-    <p class="hero-tagline">SMART PARKING MANAGEMENT SYSTEM</p>
-
-    <h1>Welcome to <span>ParkSmart</span></h1>
-
-    <p>
-        Find available parking slots, choose your preferred location
-        and book your parking space easily with ParkSmart.
-    </p>
-
-    <a href="#parking">Book Your Parking</a>
-
-</section>
-
-
-<!-- ================= PARKING STATISTICS ================= -->
-
-<div class="stats-container">
-
-    <div class="stat-card">
-        <h3 id="totalSlots">20</h3>
-        <p>Total Parking Slots</p>
-    </div>
-
-    <div class="stat-card">
-        <h3 id="availableSlots">12</h3>
-        <p>Available Slots</p>
-    </div>
-
-    <div class="stat-card">
-        <h3 id="occupiedSlots">8</h3>
-        <p>Occupied Slots</p>
-    </div>
-
-</div>
-
-
-<!-- ================= PARKING DASHBOARD ================= -->
-
-<section class="parking-section" id="parking">
-
-    <h2>Parking Dashboard</h2>
-
-    <p class="section-description">
-        Select an available parking slot to make your booking.
-    </p>
-
-    <div class="slot-filters">
-
-        <button type="button" id="showAllSlots" class="active">
-            All Slots
-        </button>
-
-        <button type="button" id="showAvailableSlots">
-            Available
-        </button>
-
-        <button type="button" id="showOccupiedSlots">
-            Occupied
-        </button>
-
-    </div>
-
-    <div id="parkingGrid" class="parking-grid"></div>
-
-
-    <!-- BOOKING FORM -->
-
-    <div class="booking-form">
-
-        <h3>Book Your Parking Slot</h3>
-
-        <p>
-            Selected Slot:
-            <span id="selectedSlotText">Please select a slot</span>
-        </p>
-
-        <label for="duration">Parking Duration (Hours)</label>
-
-        <select id="duration">
-            <option value="1">1 Hour</option>
-            <option value="2">2 Hours</option>
-            <option value="3">3 Hours</option>
-            <option value="4">4 Hours</option>
-            <option value="5">5 Hours</option>
-            <option value="6">6 Hours</option>
-            <option value="8">8 Hours</option>
-            <option value="12">12 Hours</option>
-            <option value="24">24 Hours</option>
-        </select>
-
-        <p class="fee-display">
-            Parking Fee:
-            <span id="feeAmount">₹30</span>
-        </p>
-
-        <label for="vehicleType">Vehicle Type</label>
-
-        <select id="vehicleType">
-            <option value="Car">Car</option>
-            <option value="Bike">Bike</option>
-        </select>
-
-        <label for="vehicleNumber">Vehicle Number</label>
-
-        <input
-            type="text"
-            id="vehicleNumber"
-            placeholder="Enter vehicle number"
-        >
-
-        <button type="button" id="bookBtn">
-            Confirm Booking
-        </button>
-
-        <p id="bookingMessage"></p>
-
-        <div id="bookingDetails" class="booking-details" hidden></div>
-
-        <button id="cancelBookingBtn" type="button" hidden>
-            Cancel Booking
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- ================= PARKING LOCATIONS ================= -->
-
-<section class="locations-section" id="locations">
-
-    <h2>Find Parking Locations</h2>
-
-    <p class="section-description">
-        Search and choose your preferred parking location.
-    </p>
-
-    <div class="location-search">
-
-        <input
-            type="text"
-            id="locationSearch"
-            placeholder="Search parking location..."
-        >
-
-        <button type="button" id="searchLocationBtn">
-            Search
-        </button>
-
-    </div>
-
-    <p id="locationMessage"></p>
-
-    <div id="locationResults" class="location-container">
-
-        <div class="location-card">
-            <h3>City Center Parking</h3>
-            <p>Convenient parking in the city center.</p>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <span>🅿️</span> ParkSmart
         </div>
 
-        <div class="location-card">
-            <h3>Shopping Mall Parking</h3>
-            <p>Parking space near shopping areas.</p>
+        <nav class="main-navigation">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#parking">Parking</a></li>
+                <li><a href="#locations">Locations</a></li>
+                <li><a href="#history">My Bookings</a></li>
+                <li><a href="profile.html">My Profile</a></li>
+                <li><a href="#admin">Admin Dashboard</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-user-actions" id="navUserActions">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="signup.html" class="signup-btn">Sign Up</a>
         </div>
+    </header>
 
-        <div class="location-card">
-            <h3>Railway Station Parking</h3>
-            <p>Convenient parking near railway stations.</p>
+    <!-- HOME -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">SMART PARKING SOLUTION</p>
+            <h1>Find Your Parking Spot <span>Effortlessly</span></h1>
+            <p>
+                Book your parking space in advance.
+                Save time, avoid traffic and enjoy a smooth parking experience.
+            </p>
+            <a href="#parking" class="primary-btn">Find Parking</a>
         </div>
+    </section>
 
-        <div class="location-card">
-            <h3>Bus Stand Parking</h3>
-            <p>Parking near the bus station.</p>
+    <!-- PARKING STATISTICS -->
+    <section class="stats-container">
+        <div class="stat-card">
+            <h2 id="totalSlots">20</h2>
+            <p>Total Parking Slots</p>
         </div>
-
-        <div class="location-card">
-            <h3>Hospital Parking</h3>
-            <p>Convenient parking near hospitals.</p>
-        </div>
-
-        <div class="location-card">
-            <h3>Market Parking</h3>
-            <p>Parking near shopping markets.</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= BOOKING HISTORY ================= -->
-
-<section class="booking-history" id="history">
-
-    <h2>My Booking History</h2>
-
-    <p class="section-description">
-        View your previous parking bookings and tickets.
-    </p>
-
-    <div id="bookingHistoryList">
-
-        <p class="empty-history">
-            No bookings yet. Book a parking slot to see your history.
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- ================= ADMIN DASHBOARD ================= -->
-
-<section class="admin-dashboard" id="admin">
-
-    <div class="admin-heading">
-
-        <p class="tagline">ADMIN CONTROL PANEL</p>
-
-        <h2>Parking Management</h2>
-
-        <p>Monitor and manage parking availability.</p>
-
-    </div>
-
-    <div class="admin-stats">
-
-        <div class="admin-card">
-            <h3 id="adminTotal">20</h3>
-            <p>Total Slots</p>
-        </div>
-
-        <div class="admin-card">
-            <h3 id="adminAvailable">12</h3>
+        <div class="stat-card">
+            <h2 id="availableSlots">12</h2>
             <p>Available Slots</p>
         </div>
-
-        <div class="admin-card">
-            <h3 id="adminOccupied">8</h3>
+        <div class="stat-card">
+            <h2 id="occupiedSlots">8</h2>
             <p>Occupied Slots</p>
         </div>
+    </section>
 
-    </div>
+    <!-- PARKING DASHBOARD -->
+    <section class="parking-section" id="parking">
+        <div class="section-heading">
+            <p class="tagline">PARKING DASHBOARD</p>
+            <h2>Choose Your Parking Slot</h2>
+            <p>Select an available parking slot to continue.</p>
+        </div>
 
-    <h3 class="admin-subtitle">Occupied Parking Slots</h3>
+        <div class="filter-buttons">
+            <button id="showAllSlots" class="active">All Slots</button>
+            <button id="showAvailableSlots">Available</button>
+            <button id="showOccupiedSlots">Occupied</button>
+        </div>
 
-    <div id="adminBookingList"></div>
+        <div id="parkingGrid" class="parking-grid"></div>
 
-</section>
+        <!-- BOOKING FORM -->
+        <div class="booking-form">
+            <h3>Book Your Parking Slot</h3>
 
+            <p id="selectedSlotText">
+                Please select a parking slot.
+            </p>
 
-<!-- ================= ABOUT ================= -->
+            <div class="form-group">
+                <label for="duration">Parking Duration (Hours)</label>
+                <input type="number" id="duration" min="1" max="24" value="1">
+            </div>
 
-<section class="about-section" id="about">
+            <div class="form-group">
+                <label for="vehicleType">Vehicle Type</label>
+                <select id="vehicleType">
+                    <option value="Car">Car</option>
+                    <option value="Bike">Bike</option>
+                </select>
+            </div>
 
-    <h2>About ParkSmart</h2>
+            <div class="form-group">
+                <label for="vehicleNumber">Vehicle Number</label>
+                <input type="text" id="vehicleNumber" placeholder="Enter vehicle number">
+            </div>
 
-    <div class="about-content">
+            <div class="fee-display">
+                <p>Parking Fee</p>
+                <h2 id="feeAmount">₹30</h2>
+            </div>
 
-        <p>
-            ParkSmart is a smart parking availability management system
-            designed to make parking easier and more convenient.
-            Users can explore parking locations, check slot availability,
-            book parking spaces and view their booking history.
-        </p>
+            <button id="bookBtn" class="primary-btn" disabled>
+                Confirm Booking
+            </button>
 
-    </div>
+            <p id="bookingMessage"></p>
 
-</section>
+            <div id="bookingDetails" class="booking-details" style="display:none;"></div>
 
+            <button id="cancelBookingBtn" class="secondary-btn" style="display:none;">
+                Cancel Booking
+            </button>
+        </div>
+    </section>
 
-<!-- ================= CONTACT ================= -->
+    <!-- PARKING LOCATIONS -->
+    <section class="location-section" id="locations">
+        <div class="section-heading">
+            <p class="tagline">EXPLORE LOCATIONS</p>
+            <h2>Find Parking Near You</h2>
+            <p>Search and select your preferred parking location.</p>
+        </div>
 
-<section class="contact-section" id="contact">
+        <div class="location-search">
+            <input type="text" id="locationSearch" placeholder="Search parking location...">
+            <button id="searchLocationBtn" class="primary-btn">Search</button>
+        </div>
 
-    <h2>Contact Us</h2>
+        <p id="locationMessage"></p>
 
-    <p>Have questions or suggestions? Contact the ParkSmart team.</p>
+        <div id="locationResults" class="location-grid">
 
-    <p>
-        Email:
-        <a href="mailto:chirukarnati15@gmail.com">
-            chirukarnati15@gmail.com
-        </a>
-    </p>
+            <div class="location-card">
+                <div class="location-icon">🏙️</div>
+                <h3>City Center Parking</h3>
+                <p>Convenient parking near the city center.</p>
+                <button class="location-btn" onclick="selectLocation('City Center Parking')">
+                    Select Location
+                </button>
+            </div>
 
-    <p>
-        Phone:
-        <a href="tel:+918639123561">+91 86391 23561</a>
-    </p>
+            <div class="location-card">
+                <div class="location-icon">🛍️</div>
+                <h3>Shopping Mall Parking</h3>
+                <p>Easy parking access near shopping areas.</p>
+                <button class="location-btn" onclick="selectLocation('Shopping Mall Parking')">
+                    Select Location
+                </button>
+            </div>
 
-    <p>
-        Phone:
-        <a href="tel:+918790442447">+91 87904 42447</a>
-    </p>
+            <div class="location-card">
+                <div class="location-icon">🚆</div>
+                <h3>Railway Station Parking</h3>
+                <p>Parking facility near the railway station.</p>
+                <button class="location-btn" onclick="selectLocation('Railway Station Parking')">
+                    Select Location
+                </button>
+            </div>
 
-</section>
+            <div class="location-card">
+                <div class="location-icon">🚌</div>
+                <h3>Bus Stand Parking</h3>
+                <p>Convenient parking near the bus terminal.</p>
+                <button class="location-btn" onclick="selectLocation('Bus Stand Parking')">
+                    Select Location
+                </button>
+            </div>
 
+            <div class="location-card">
+                <div class="location-icon">🏥</div>
+                <h3>Hospital Parking</h3>
+                <p>Accessible parking near the hospital.</p>
+                <button class="location-btn" onclick="selectLocation('Hospital Parking')">
+                    Select Location
+                </button>
+            </div>
 
-<!-- ================= FOOTER ================= -->
+            <div class="location-card">
+                <div class="location-icon">🏪</div>
+                <h3>Market Parking</h3>
+                <p>Parking space near the local market.</p>
+                <button class="location-btn" onclick="selectLocation('Market Parking')">
+                    Select Location
+                </button>
+            </div>
 
-<footer>
+        </div>
+    </section>
 
-    <p>
-        © 2026 ParkSmart. All Rights Reserved.
-    </p>
+    <!-- BOOKING HISTORY -->
+    <section class="booking-history" id="history">
+        <div class="history-heading">
+            <p class="tagline">YOUR ACTIVITY</p>
+            <h2>Booking History</h2>
+            <p>View your previous parking bookings.</p>
+        </div>
 
-    <p>Smart Parking Availability Management System</p>
+        <div id="bookingHistoryList">
+            <p class="empty-history">
+                No bookings yet. Book a parking slot to see your history.
+            </p>
+        </div>
+    </section>
 
-</footer>
+    <!-- ADMIN DASHBOARD -->
+    <section class="admin-dashboard" id="admin">
+        <div class="admin-heading">
+            <p class="tagline">ADMIN CONTROL PANEL</p>
+            <h2>Parking Management</h2>
+            <p>Monitor and manage parking availability.</p>
+        </div>
 
+        <div class="admin-stats">
+            <div class="admin-card">
+                <h3 id="adminTotal">20</h3>
+                <p>Total Slots</p>
+            </div>
+            <div class="admin-card">
+                <h3 id="adminAvailable">12</h3>
+                <p>Available</p>
+            </div>
+            <div class="admin-card">
+                <h3 id="adminOccupied">8</h3>
+                <p>Occupied</p>
+            </div>
+        </div>
 
-<!-- ================= JAVASCRIPT ================= -->
+        <h3 class="admin-subtitle">Occupied Parking Slots</h3>
+        <div id="adminBookingList"></div>
+    </section>
 
-<script src="script.js"></script>
-<script type="module" src="auth.js"></script>
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+        <div class="section-heading">
+            <p class="tagline">ABOUT PARKSMART</p>
+            <h2>Making Parking Smarter</h2>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Smart Parking Availability Management System</h3>
+                <p>
+                    ParkSmart is a smart parking management platform
+                    designed to make parking easier and more convenient.
+                </p>
+                <p>
+                    Users can view parking slot availability, select
+                    locations, book parking spaces and manage their
+                    booking history through a simple interface.
+                </p>
+                <p>
+                    Our goal is to reduce parking difficulties and
+                    provide a smooth parking experience through technology.
+                </p>
+            </div>
+        </div>
+
+        <div class="about-features">
+            <div class="feature-card">
+                <span>🅿️</span>
+                <h3>Easy Parking</h3>
+                <p>Find and select parking spaces easily.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>📱</span>
+                <h3>Easy Booking</h3>
+                <p>Book your parking slot through a simple process.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>📊</span>
+                <h3>Slot Management</h3>
+                <p>Monitor available and occupied parking slots.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 ParkSmart. All Rights Reserved.</p>
+        <p>Smart Parking Availability Management System</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="script.js"></script>
+    <script type="module" src="auth.js"></script>
 
 </body>
 </html>
