@@ -916,3 +916,271 @@ body.light-mode .admin-dashboard {
         min-height: auto;
     }
 }
+/* ==========================================
+   PARKSMART LOGIN PAGE - ALIGNMENT FIX
+   ========================================== */
+
+.login-main {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    min-height: calc(100vh - 70px);
+    width: 100%;
+    align-items: stretch;
+}
+
+/* LEFT SECTION */
+
+.login-visual {
+    background: linear-gradient(135deg, #142B43, #203D5B);
+    color: #ffffff;
+    padding: 55px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.visual-content {
+    width: 100%;
+    max-width: 680px;
+    margin: auto;
+}
+
+.visual-content h1,
+.visual-content h2,
+.visual-content h3 {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.visual-content p {
+    color: #E2EDF5;
+}
+
+/* VEHICLE IMAGES */
+
+.vehicle-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+    height: 290px;
+    overflow: hidden;
+    border: 2px solid #16B8A6;
+    border-radius: 18px;
+    margin: 25px 0;
+}
+
+.vehicle-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* BENEFITS */
+
+.login-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.login-benefits p {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 16px 10px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* RIGHT SECTION */
+
+.login-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 35px;
+    background: #F4F7FA;
+}
+
+.redesigned-login-box {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    padding: 38px 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(20,43,67,0.09);
+}
+
+.redesigned-login-box h2 {
+    text-align: center;
+    color: #142B43;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 28px;
+}
+
+/* INPUT FIELDS */
+
+.login-input-group {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.login-input-group label {
+    display: block;
+    color: #263746;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.login-input-group input {
+    display: block;
+    width: 100%;
+    height: 52px;
+    padding: 12px 15px;
+    border: 1px solid #E1E8EF;
+    border-radius: 9px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-input-group input:focus {
+    border-color: #16B8A6;
+    box-shadow: 0 0 0 3px rgba(22,184,166,0.12);
+}
+
+/* FORGOT PASSWORD */
+
+.login-options {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    margin: 5px 0 22px;
+}
+
+.login-options a {
+    color: #109889;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* LOGIN BUTTON */
+
+.login-submit-btn {
+    display: block;
+    width: 100%;
+    min-height: 55px;
+    text-align: center;
+    padding: 14px;
+    background: #16B8A6;
+    color: #ffffff;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-submit-btn:hover {
+    background: #109889;
+}
+
+/* OR TEXT */
+
+.login-or {
+    text-align: center;
+    color: #718096;
+    margin: 20px 0;
+}
+
+/* CREATE ACCOUNT */
+
+.create-account-btn {
+    display: block;
+    width: 100%;
+    min-height: 55px;
+    text-align: center;
+    padding: 14px;
+    background: #16B8A6;
+    color: #ffffff;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.create-account-btn:hover {
+    background: #109889;
+}
+
+/* TAGLINE AND MESSAGE */
+
+.login-tagline {
+    display: block;
+    width: 100%;
+    text-align: center;
+    color: #718096;
+    margin-top: 18px;
+}
+
+.login-message {
+    width: 100%;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .login-main {
+        grid-template-columns: 1fr;
+    }
+
+    .login-visual {
+        padding: 40px 6%;
+    }
+
+    .visual-content {
+        max-width: 650px;
+    }
+
+    .login-form-section {
+        padding: 40px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .login-benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-gallery {
+        height: 210px;
+    }
+
+    .redesigned-login-box {
+        padding: 25px 20px;
+    }
+
+    .redesigned-login-box h2 {
+        font-size: 26px;
+    }
+
+    .login-visual {
+        padding: 30px 18px;
+    }
+}
