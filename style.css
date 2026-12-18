@@ -1360,3 +1360,100 @@ body.light-mode .admin-dashboard {
         padding: 28px 18px;
     }
 }
+/* ==========================================
+   PARKSMART HOME PAGE NAVBAR ALIGNMENT
+   ========================================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 25px;
+    padding: 18px 4%;
+    min-height: 95px;
+}
+
+.navbar .logo {
+    flex-shrink: 0;
+    font-size: 27px;
+}
+
+.navbar .nav-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar .nav-links li {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar .nav-links a {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 8px 0;
+    transition: 0.3s;
+}
+
+.navbar .nav-links a:hover {
+    color: #16B8A6;
+}
+
+.navbar .nav-user-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.navbar #loginNavBtn {
+    white-space: nowrap;
+    padding: 12px 22px;
+    border-radius: 9px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar .nav-links {
+        gap: 18px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .navbar .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+
+    .navbar .nav-links a {
+        font-size: 13px;
+    }
+}
