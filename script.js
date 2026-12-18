@@ -18,11 +18,39 @@ document.addEventListener("DOMContentLoaded", () => {
     // PARKING SETTINGS
     const TOTAL_SLOTS = 20;
     const FEE_PER_HOUR = 30;
-    const DEFAULT_LOCATION = "City Center Parking";
+
+    // SIX PARKING AREAS
+    const parkingAreas = {
+        "City Center Parking": {
+            start: 1,
+            end: 4
+        },
+        "Shopping Mall Parking": {
+            start: 5,
+            end: 8
+        },
+        "Railway Station Parking": {
+            start: 9,
+            end: 11
+        },
+        "Bus Stand Parking": {
+            start: 12,
+            end: 14
+        },
+        "Hospital Parking": {
+            start: 15,
+            end: 17
+        },
+        "Market Parking": {
+            start: 18,
+            end: 20
+        }
+    };
 
     let currentUser = null;
     let occupiedSlots = [];
     let selectedSlot = null;
+    let selectedLocation = "City Center Parking";
     let activeBooking = null;
     let bookingHistory = [];
     let slotFilter = "all";
@@ -47,6 +75,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const vehicleNumber = $("vehicleNumber");
 
     const historyList = $("bookingHistoryList");
+    const selectedLocationText = $("selectedLocation");
+    const selectedSlotText = $("selectedSlotText");
 
     // SAFE TEXT
     function escapeHTML(value) {
@@ -66,6 +96,68 @@ document.addEventListener("DOMContentLoaded", () => {
         bookingMessage.style.color = color;
     }
 
+    // GET CURRENT AREA SLOT RANGE
+    function getCurrentArea() {
+        return parkingAreas[selectedLocation];
+    }
+
+    function getCurrentAreaSlots() {
+        const area = getCurrentArea();
+
+        const slots = [];
+
+        for (let i = area.start; i <= area.end; i++) {
+            slots.push(i);
+        }
+
+        return slots;
+    }
+
+    // SELECT PARKING AREA
+    function selectLocation(location) {
+
+        if (!parkingAreas[location]) return;
+
+        selectedLocation = location;
+        selectedSlot = null;
+
+        slotFilter = "all";
+
+        if (selectedLocationText) {
+            selectedLocationText.textContent = location;
+        }
+
+        if (selectedSlotText) {
+            selectedSlotText.textContent =
+                "Please select a parking slot.";
+        }
+
+        if (bookBtn) {
+            bookBtn.disabled = true;
+        }
+
+        if (bookingDetails) {
+            bookingDetails.hidden = true;
+        }
+
+        if (cancelBtn) {
+            cancelBtn.hidden = true;
+        }
+
+        showMessage(
+            `Showing slots for ${location}.`
+        );
+
+        setFilter("all");
+
+        $("parking")?.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    // MAKE INLINE HTML BUTTONS WORK WITH MODULE SCRIPT
+    window.selectLocation = selectLocation;
+
     // BOOKING HISTORY
     function historyKey() {
         return currentUser
@@ -74,6 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function loadHistory() {
+
         bookingHistory = [];
 
         const key = historyKey();
@@ -84,7 +177,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     localStorage.getItem(key) || "[]"
                 );
 
-                bookingHistory = Array.isArray(saved) ? saved : [];
+                bookingHistory = Array.isArray(saved)
+                    ? saved
+                    : [];
 
             } catch {
                 bookingHistory = [];
@@ -99,6 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function saveHistory() {
+
         const key = historyKey();
 
         if (!key) return;
@@ -224,20 +320,26 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // DASHBOARD COUNTS
+    // DASHBOARD COUNTS FOR SELECTED AREA
     function updateDashboard() {
 
+        const areaSlots = getCurrentAreaSlots();
+
+        const areaOccupied = areaSlots.filter(slot =>
+            occupiedSlots.includes(slot)
+        );
+
         if (totalSlots) {
-            totalSlots.textContent = TOTAL_SLOTS;
+            totalSlots.textContent = areaSlots.length;
         }
 
         if (availableSlots) {
             availableSlots.textContent =
-                TOTAL_SLOTS - occupiedSlots.length;
+                areaSlots.length - areaOccupied.length;
         }
 
         if (occupiedCount) {
-            occupiedCount.textContent = occupiedSlots.length;
+            occupiedCount.textContent = areaOccupied.length;
         }
     }
 
@@ -248,12 +350,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         parkingGrid.innerHTML = "";
 
-        for (let number = 1; number <= TOTAL_SLOTS; number++) {
+        const areaSlots = getCurrentAreaSlots();
+
+        areaSlots.forEach(number => {
 
             const isOccupied = occupiedSlots.includes(number);
 
-            if (slotFilter === "available" && isOccupied) continue;
-            if (slotFilter === "occupied" && !isOccupied) continue;
+            if (slotFilter === "available" && isOccupied) return;
+            if (slotFilter === "occupied" && !isOccupied) return;
 
             const button = document.createElement("button");
 
@@ -279,18 +383,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 button.addEventListener("click", () => {
 
                     if (!currentUser || !currentUser.emailVerified) {
+
                         showMessage(
                             "Please login with a verified email to book."
                         );
+
                         return;
                     }
 
                     selectedSlot = number;
 
-                    const selectedText = $("selectedSlotText");
-
-                    if (selectedText) {
-                        selectedText.textContent =
+                    if (selectedSlotText) {
+                        selectedSlotText.textContent =
                             `Selected Parking Slot: P${number}`;
                     }
 
@@ -307,7 +411,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             parkingGrid.appendChild(button);
-        }
+        });
 
         updateDashboard();
     }
@@ -360,7 +464,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (feeAmount) {
             feeAmount.textContent =
-                `₹${hours * FEE_PER_HOUR}`;
+                hours * FEE_PER_HOUR;
         }
     }
 
@@ -407,6 +511,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const slotNumber = selectedSlot;
+        const bookingLocation = selectedLocation;
         const bookingID = "PS" + Date.now();
         const fee = hours * FEE_PER_HOUR;
 
@@ -443,6 +548,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 transaction.update(slotRef, {
                     status: "booked",
                     slotNumber: slotNumber,
+                    location: bookingLocation,
                     bookedBy: user.uid,
                     bookingId: bookingID,
                     bookedAt: serverTimestamp()
@@ -452,7 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const booking = {
                 id: bookingID,
                 slot: slotNumber,
-                location: DEFAULT_LOCATION,
+                location: bookingLocation,
                 vehicle: vehicle,
                 vehicleNumber: number,
                 hours: hours,
@@ -515,6 +621,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             selectedSlot = null;
 
+            if (selectedSlotText) {
+                selectedSlotText.textContent =
+                    "Please select a parking slot.";
+            }
+
             showMessage("Booking successful!", "green");
 
             displaySlots();
@@ -529,6 +640,11 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             selectedSlot = null;
+
+            if (selectedSlotText) {
+                selectedSlotText.textContent =
+                    "Please select a parking slot.";
+            }
 
             displaySlots();
 
@@ -585,6 +701,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 transaction.set(slotRef, {
                     slotNumber: booking.slot,
+                    location: booking.location,
                     status: "available"
                 });
             });
@@ -726,6 +843,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 ) {
                     selectedSlot = null;
 
+                    if (selectedSlotText) {
+                        selectedSlotText.textContent =
+                            "Please select a parking slot.";
+                    }
+
                     showMessage(
                         "That slot was just booked by another user."
                     );
@@ -760,6 +882,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (bookingDetails) {
         bookingDetails.hidden = true;
+    }
+
+    if (selectedLocationText) {
+        selectedLocationText.textContent = selectedLocation;
     }
 
     displaySlots();
