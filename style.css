@@ -892,3 +892,40 @@ body.dark-theme .hero-small-card {
         flex-direction: column;
     }
 }
+
+.welcome-user {
+    color: #397CA5;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.logout-btn {
+    background: #EAF2F8;
+    color: #315F7E;
+    border: 1px solid #C9DFEC;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #D8EAF4;
+}
+
+.logout-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+body.dark-theme .welcome-user {
+    color: #A9D8F2;
+}
+
+body.dark-theme .logout-btn {
+    background: #294457;
+    color: white;
+    border-color: #456176;
+}
