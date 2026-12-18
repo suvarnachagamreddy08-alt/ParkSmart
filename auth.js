@@ -3,89 +3,74 @@ import { auth } from "./firebase.js";
 
 import {
     onAuthStateChanged,
-    signOut,
-    reload
+    signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-onAuthStateChanged(auth, async function (user) {
+document.addEventListener("DOMContentLoaded", () => {
 
-    if (!user) {
-        window.location.replace("login.html");
-        return;
-    }
+    const loginButton = document.getElementById("loginNavBtn");
+    const userActions = document.querySelector(".nav-user-actions");
 
-    try {
-        // Refresh email verification status
-        await reload(user);
+    if (!userActions) return;
 
-        if (!user.emailVerified) {
-            alert("Please verify your email before accessing ParkSmart.");
+    onAuthStateChanged(auth, user => {
 
-            await signOut(auth);
-            window.location.replace("login.html");
-            return;
-        }
+        userActions.innerHTML = "";
 
-        const navbar = document.querySelector(".navbar");
+        if (user && user.emailVerified) {
 
-        if (!navbar) return;
+            if (loginButton) {
+                loginButton.style.display = "none";
+            }
 
-        // Completely remove Login button
-        const loginButtons = navbar.querySelectorAll(
-            'a[href="login.html"]'
-        );
+            const welcome = document.createElement("span");
+            welcome.className = "welcome-user";
 
-        loginButtons.forEach(function (button) {
-            button.remove();
-        });
+            const displayName =
+                user.displayName ||
+                user.email?.split("@")[0] ||
+                "User";
 
-        // Create user actions section
-        let userActions = navbar.querySelector(".nav-user-actions");
+            welcome.textContent = `Welcome, ${displayName}`;
 
-        if (!userActions) {
-            userActions = document.createElement("div");
-            userActions.className = "nav-user-actions";
-            navbar.appendChild(userActions);
-        }
-
-        // Welcome message
-        let welcome = document.getElementById("welcomeUser");
-
-        if (!welcome) {
-            welcome = document.createElement("span");
-            welcome.id = "welcomeUser";
-            userActions.appendChild(welcome);
-        }
-
-        welcome.textContent =
-            "Welcome, " + (user.displayName || user.email) + "!";
-
-        // Logout button
-        let logoutButton = document.getElementById("logoutBtn");
-
-        if (!logoutButton) {
-            logoutButton = document.createElement("button");
-
-            logoutButton.id = "logoutBtn";
-            logoutButton.className = "nav-btn logout-btn";
+            const logoutButton = document.createElement("button");
             logoutButton.type = "button";
+            logoutButton.className = "logout-btn";
             logoutButton.textContent = "Logout";
 
-            logoutButton.addEventListener("click", async function () {
+            logoutButton.addEventListener("click", async () => {
+
+                logoutButton.disabled = true;
+                logoutButton.textContent = "Logging out...";
+
                 try {
                     await signOut(auth);
-                    window.location.replace("login.html");
+                    window.location.href = "login.html";
+
                 } catch (error) {
-                    alert("Logout failed: " + error.message);
+                    console.error("Logout error:", error);
+                    alert("Logout failed. Please try again.");
+
+                    logoutButton.disabled = false;
+                    logoutButton.textContent = "Logout";
                 }
             });
 
+            userActions.appendChild(welcome);
             userActions.appendChild(logoutButton);
+
+        } else {
+
+            if (loginButton) {
+                loginButton.style.display = "inline-block";
+            }
+
+            const signupButton = document.createElement("a");
+            signupButton.href = "signup.html";
+            signupButton.className = "nav-btn";
+            signupButton.textContent = "Sign Up";
+
+            userActions.appendChild(signupButton);
         }
-
-    } catch (error) {
-        console.error("Authentication error:", error);
-        alert("Unable to check email verification. Please try again.");
-    }
-
+    });
 });
