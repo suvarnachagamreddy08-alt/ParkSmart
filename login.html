@@ -8,6 +8,164 @@
     <title>ParkSmart | Login</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* LOGIN PAGE COLOUR CORRECTION */
+
+        .parksmart-login-page {
+            background: #F7F2FF;
+            color: #263746;
+        }
+
+        .parksmart-login-page .login-navbar {
+            background: linear-gradient(90deg, #452078, #7038A8, #9B4DCA);
+        }
+
+        .parksmart-login-page .login-logo,
+        .parksmart-login-page .home-link {
+            color: #FFFFFF;
+        }
+
+        .parksmart-login-page .login-visual {
+            background: linear-gradient(145deg, #172D50, #38205F, #54247C);
+        }
+
+        .parksmart-login-page .visual-content h1,
+        .parksmart-login-page .visual-content h2,
+        .parksmart-login-page .visual-content p {
+            color: #FFFFFF;
+        }
+
+        .parksmart-login-page .visual-content h1 span,
+        .parksmart-login-page .visual-content h2 span {
+            color: #FFD166;
+        }
+
+        .parksmart-login-page .login-benefits p {
+            color: #FFFFFF;
+        }
+
+        /* LOGIN CARD */
+
+        .parksmart-login-page .login-form-section {
+            background: #F7F2FF;
+        }
+
+        .parksmart-login-page .login-box {
+            background: #FFFFFF;
+            color: #263746;
+            border: 1px solid #E6D9F5;
+            box-shadow: 0 15px 45px rgba(65, 31, 105, 0.12);
+        }
+
+        .parksmart-login-page .login-box h1 {
+            color: #452078 !important;
+        }
+
+        .parksmart-login-page .login-subtitle {
+            color: #68758A !important;
+        }
+
+        .parksmart-login-page .login-box label {
+            display: block;
+            color: #263746 !important;
+            font-weight: 600;
+        }
+
+        /* INPUT FIELDS */
+
+        .parksmart-login-page .login-input-group {
+            background: #F4EEFF;
+            border: 1px solid #D8C5F0;
+            border-radius: 10px;
+        }
+
+        .parksmart-login-page .login-input-group span {
+            color: #7038A8;
+        }
+
+        .parksmart-login-page .login-input-group input {
+            background: transparent !important;
+            color: #263746 !important;
+            border: none;
+        }
+
+        .parksmart-login-page .login-input-group input::placeholder {
+            color: #8992A5 !important;
+            opacity: 1;
+        }
+
+        .parksmart-login-page .login-input-group:focus-within {
+            border-color: #9B4DCA;
+            box-shadow: 0 0 0 3px rgba(155, 77, 202, 0.12);
+        }
+
+        /* LOGIN OPTIONS */
+
+        .parksmart-login-page .login-options span {
+            color: #68758A !important;
+        }
+
+        .parksmart-login-page .login-options a {
+            color: #109889 !important;
+            font-weight: 600;
+        }
+
+        /* BUTTONS */
+
+        .parksmart-login-page .login-submit-btn {
+            background: linear-gradient(90deg, #54247C, #8A3FC0, #B34DCA);
+            color: #FFFFFF !important;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .parksmart-login-page .login-submit-btn:hover {
+            background: linear-gradient(90deg, #3D195E, #7038A8, #9639B5);
+        }
+
+        .parksmart-login-page .create-account-btn {
+            background: #F2E8FF;
+            color: #54247C !important;
+            border: 1px solid #C9A9E8;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .parksmart-login-page .create-account-btn:hover {
+            background: #E6D3FA;
+        }
+
+        /* OTHER TEXT */
+
+        .parksmart-login-page .login-or {
+            color: #8790A1;
+        }
+
+        .parksmart-login-page .login-tagline {
+            color: #263746 !important;
+        }
+
+        .parksmart-login-page .login-tagline span {
+            color: #8A3FC0 !important;
+        }
+
+        .parksmart-login-page .back-home-link {
+            color: #54247C !important;
+        }
+
+        .parksmart-login-page .login-message {
+            color: #263746 !important;
+        }
+
+        @media (max-width: 768px) {
+            .parksmart-login-page .login-form-section {
+                padding: 25px 15px;
+            }
+        }
+    </style>
 </head>
 
 <body class="parksmart-login-page">
@@ -46,7 +204,6 @@
 
             </div>
 
-
             <!-- VEHICLE GALLERY -->
             <div class="vehicle-image vehicle-gallery">
 
@@ -61,7 +218,6 @@
                 >
 
             </div>
-
 
             <!-- BENEFITS -->
             <div class="login-benefits">
@@ -98,7 +254,6 @@
                 <p class="login-subtitle">
                     Login to your ParkSmart account
                 </p>
-
 
                 <!-- LOGIN FORM -->
                 <form id="loginForm">
