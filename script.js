@@ -1,6 +1,9 @@
 
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { auth, db } from "./firebase.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
     collection,
@@ -10,174 +13,146 @@ import {
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
-    // 1. PARKING SYSTEM SETTINGS
+    // PARKING SETTINGS
+    const TOTAL_SLOTS = 20;
+    const FEE_PER_HOUR = 30;
 
-    const totalSlots = 20;
-    const feePerHour = 30;
-
-    let occupied = [];
-    let parkingUnsubscribe = null;
-    let selectedSlot = null;
-    let selectedLocationName = "City Center Parking";
-    let currentSlotFilter = "all";
     let currentUser = null;
-
-    let lastBookedSlot = null;
-    let lastBookingID = null;
-
+    let occupiedSlots = [];
+    let selectedSlot = null;
+    let selectedLocation = "City Center Parking";
+    let activeBooking = null;
     let bookingHistory = [];
+    let slotFilter = "all";
+    let unsubscribeSlots = null;
 
-    // 2. HTML ELEMENTS
+    // HTML ELEMENTS
+    const $ = id => document.getElementById(id);
 
-    const themeToggle = document.getElementById("themeToggle");
+    const parkingGrid = $("parkingGrid");
+    const totalSlots = $("totalSlots");
+    const availableSlots = $("availableSlots");
+    const occupiedCount = $("occupiedSlots");
 
-    const parkingGrid = document.getElementById("parkingGrid");
+    const bookBtn = $("bookBtn");
+    const bookingMessage = $("bookingMessage");
+    const bookingDetails = $("bookingDetails");
+    const cancelBtn = $("cancelBookingBtn");
 
-    const totalCount = document.getElementById("totalSlots");
-    const availableCount = document.getElementById("availableSlots");
-    const occupiedCount = document.getElementById("occupiedSlots");
+    const duration = $("duration");
+    const feeAmount = $("feeAmount");
+    const vehicleType = $("vehicleType");
+    const vehicleNumber = $("vehicleNumber");
 
-    const bookBtn = document.getElementById("bookBtn");
-    const bookingMessage = document.getElementById("bookingMessage");
-    const bookingDetails = document.getElementById("bookingDetails");
-    const cancelBookingBtn = document.getElementById("cancelBookingBtn");
+    const locationSearch = $("locationSearch");
+    const locationResults = $("locationResults");
+    const locationMessage = $("locationMessage");
+    const searchLocationBtn = $("searchLocationBtn");
 
-    const durationSelect = document.getElementById("duration");
-    const feeAmount = document.getElementById("feeAmount");
+    const historyList = $("bookingHistoryList");
+    const themeToggle = $("themeToggle");
 
-    const locationSearch = document.getElementById("locationSearch");
-    const locationResults = document.getElementById("locationResults");
-    const searchLocationBtn = document.getElementById("searchLocationBtn");
-    const locationMessage = document.getElementById("locationMessage");
-
-    const bookingHistoryList =
-        document.getElementById("bookingHistoryList");
-
-    // 3. SAFE HTML TEXT
-
+    // SAFE TEXT
     function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, function (character) {
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            }[character];
-        });
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
     }
 
-    // 4. DARK / LIGHT MODE
+    function showMessage(message, color = "") {
+        if (!bookingMessage) return;
+        bookingMessage.textContent = message;
+        bookingMessage.style.color = color;
+    }
 
-    if (themeToggle) {
+    // THEME
+    function applyTheme() {
+        const theme = localStorage.getItem("parkSmartTheme") || "light";
 
-        if (localStorage.getItem("parkSmartTheme") === "light") {
-            document.body.classList.add("light-mode");
-            themeToggle.textContent = "🌙 Dark Mode";
+        document.body.classList.toggle("dark-theme", theme === "dark");
+
+        if (themeToggle) {
+            themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+            themeToggle.title = theme === "dark" ? "Light Mode" : "Dark Mode";
         }
-
-        themeToggle.addEventListener("click", function () {
-
-            document.body.classList.toggle("light-mode");
-
-            const isLight =
-                document.body.classList.contains("light-mode");
-
-            themeToggle.textContent =
-                isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
-
-            localStorage.setItem(
-                "parkSmartTheme",
-                isLight ? "light" : "dark"
-            );
-        });
     }
 
-    // 5. USER-SPECIFIC LOCAL BOOKING HISTORY
+    applyTheme();
 
-    function getHistoryKey() {
-        return currentUser
-            ? "parkSmartBookingHistory_" + currentUser.uid
-            : null;
+    themeToggle?.addEventListener("click", () => {
+        const isDark = document.body.classList.toggle("dark-theme");
+        localStorage.setItem("parkSmartTheme", isDark ? "dark" : "light");
+        applyTheme();
+    });
+
+    // BOOKING HISTORY
+    function historyKey() {
+        return currentUser ? `parkSmartBookingHistory_${currentUser.uid}` : null;
     }
 
-    function loadBookingHistory() {
-
+    function loadHistory() {
         bookingHistory = [];
 
-        const key = getHistoryKey();
+        const key = historyKey();
 
-        if (!key) {
-            displayBookingHistory();
-            return;
-        }
-
-        try {
-            bookingHistory = JSON.parse(
-                localStorage.getItem(key) || "[]"
-            );
-
-            if (!Array.isArray(bookingHistory)) {
+        if (key) {
+            try {
+                const saved = JSON.parse(localStorage.getItem(key) || "[]");
+                bookingHistory = Array.isArray(saved) ? saved : [];
+            } catch {
                 bookingHistory = [];
             }
-
-        } catch (error) {
-            bookingHistory = [];
         }
 
-        displayBookingHistory();
+        activeBooking = [...bookingHistory]
+            .reverse()
+            .find(item => item.status !== "cancelled") || null;
+
+        displayHistory();
     }
 
-    function saveBookingHistory() {
-
-        const key = getHistoryKey();
-
+    function saveHistory() {
+        const key = historyKey();
         if (!key) return;
 
-        localStorage.setItem(
-            key,
-            JSON.stringify(bookingHistory)
-        );
+        localStorage.setItem(key, JSON.stringify(bookingHistory));
     }
 
-    // 6. QR CODE GENERATOR
-
-    function generateQRCode(booking) {
-
-        const qrData =
-            "ParkSmart Booking Ticket\n" +
-            "Booking ID: " + booking.id + "\n" +
-            "Parking Slot: P" + booking.slot + "\n" +
-            "Vehicle: " + booking.vehicle + "\n" +
-            "Vehicle Number: " + booking.vehicleNumber + "\n" +
-            "Location: " + booking.location + "\n" +
-            "Duration: " + booking.hours + " Hours\n" +
-            "Total Fee: Rs." + booking.fee + "\n" +
-            "Status: Confirmed";
+    // QR TICKET
+    function createQR(booking) {
+        const qrData = [
+            "ParkSmart Booking Ticket",
+            `Booking ID: ${booking.id}`,
+            `Slot: P${booking.slot}`,
+            `Vehicle: ${booking.vehicle}`,
+            `Vehicle Number: ${booking.vehicleNumber}`,
+            `Location: ${booking.location}`,
+            `Duration: ${booking.hours} Hours`,
+            `Fee: Rs.${booking.fee}`,
+            "Status: Confirmed"
+        ].join("\n");
 
         const qrURL =
-            "https://api.qrserver.com/v1/create-qr-code/" +
-            "?size=200x200&data=" +
+            "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
             encodeURIComponent(qrData);
 
         return `
             <div class="parksmart-qr-ticket">
                 <h3>🎫 Your QR Booking Ticket</h3>
-
-                <img src="${qrURL}"
-                     alt="ParkSmart QR Booking Ticket"
-                     width="180"
-                     height="180">
-
-                <p>Scan this QR code to view your booking details.</p>
+                <img src="${qrURL}" alt="Booking QR Code"
+                     width="180" height="180">
+                <p>Scan to view your booking information.</p>
 
                 <div class="ticket-actions">
                     <button type="button" data-ticket-action="print">
                         🖨️ Print Ticket
                     </button>
-
                     <button type="button" data-ticket-action="pdf">
                         📄 Save as PDF
                     </button>
@@ -186,33 +161,32 @@ document.addEventListener("DOMContentLoaded", function () {
         `;
     }
 
-    // 7. DISPLAY BOOKING HISTORY
-
-    function displayBookingHistory() {
-
-        if (!bookingHistoryList) return;
-
-        bookingHistoryList.innerHTML = "";
+    // BOOKING HISTORY DISPLAY
+    function displayHistory() {
+        if (!historyList) return;
 
         if (!currentUser) {
-            bookingHistoryList.innerHTML =
-                "<p>Please login to view your booking history.</p>";
+            historyList.innerHTML =
+                '<p class="empty-history">Please login to view your bookings.</p>';
             return;
         }
 
-        if (bookingHistory.length === 0) {
-            bookingHistoryList.innerHTML =
+        if (!bookingHistory.length) {
+            historyList.innerHTML =
                 '<p class="empty-history">No bookings yet.</p>';
             return;
         }
 
-        bookingHistory.slice().reverse().forEach(function (booking) {
+        historyList.innerHTML = "";
 
-            const card = document.createElement("div");
+        [...bookingHistory].reverse().forEach(booking => {
+            const card = document.createElement("article");
             card.className = "history-card";
 
             card.innerHTML = `
-                <h3>Booking Confirmed ✓</h3>
+                <h3>${booking.status === "cancelled"
+                    ? "Booking Cancelled"
+                    : "✓ Booking Confirmed"}</h3>
 
                 <p><b>Booking ID:</b> ${escapeHTML(booking.id)}</p>
                 <p><b>Parking Slot:</b> P${escapeHTML(booking.slot)}</p>
@@ -220,790 +194,484 @@ document.addEventListener("DOMContentLoaded", function () {
                 <p><b>Vehicle Number:</b> ${escapeHTML(booking.vehicleNumber)}</p>
                 <p><b>Location:</b> ${escapeHTML(booking.location)}</p>
                 <p><b>Duration:</b> ${escapeHTML(booking.hours)} Hours</p>
-                <p><b>Total Fee:</b> ₹${escapeHTML(booking.fee)}</p>
+                <p><b>Fee:</b> ₹${escapeHTML(booking.fee)}</p>
+                <p><b>Status:</b> ${escapeHTML(booking.status || "confirmed")}</p>
 
-                ${generateQRCode(booking)}
+                ${booking.status === "cancelled" ? "" : createQR(booking)}
             `;
 
-            bookingHistoryList.appendChild(card);
+            historyList.appendChild(card);
         });
     }
 
-    // 8. UPDATE DASHBOARD
-
+    // DASHBOARD COUNTS
     function updateDashboard() {
+        if (totalSlots) totalSlots.textContent = TOTAL_SLOTS;
 
-        if (totalCount) {
-            totalCount.textContent = totalSlots;
-        }
-
-        if (availableCount) {
-            availableCount.textContent =
-                totalSlots - occupied.length;
+        if (availableSlots) {
+            availableSlots.textContent =
+                TOTAL_SLOTS - occupiedSlots.length;
         }
 
         if (occupiedCount) {
-            occupiedCount.textContent = occupied.length;
+            occupiedCount.textContent = occupiedSlots.length;
         }
     }
 
-    // 9. DISPLAY PARKING SLOTS
-
+    // PARKING SLOT DISPLAY
     function displaySlots() {
-
         if (!parkingGrid) return;
 
         parkingGrid.innerHTML = "";
 
-        for (let i = 1; i <= totalSlots; i++) {
+        for (let number = 1; number <= TOTAL_SLOTS; number++) {
+            const isOccupied = occupiedSlots.includes(number);
 
-            const isOccupied = occupied.includes(i);
+            if (slotFilter === "available" && isOccupied) continue;
+            if (slotFilter === "occupied" && !isOccupied) continue;
 
-            if (currentSlotFilter === "available" && isOccupied) continue;
-            if (currentSlotFilter === "occupied" && !isOccupied) continue;
-
-            const slot = document.createElement("button");
-
-            slot.type = "button";
-            slot.classList.add("slot");
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "slot";
 
             if (isOccupied) {
-
-                slot.classList.add("occupied");
-                slot.textContent = "P" + i + " 🔴";
-                slot.disabled = true;
-
-                if (selectedSlot === i) {
-                    selectedSlot = null;
-                    if (bookBtn) bookBtn.disabled = true;
-                }
-
+                button.classList.add("occupied");
+                button.textContent = `P${number} 🔴`;
+                button.disabled = true;
             } else {
+                button.classList.add("available");
+                button.textContent = `P${number} 🟢`;
 
-                slot.classList.add("available");
-                slot.textContent = "P" + i + " 🟢";
-
-                if (selectedSlot === i) {
-                    slot.classList.add("selected");
-                    slot.textContent = "P" + i + " 🔵";
+                if (selectedSlot === number) {
+                    button.classList.add("selected");
+                    button.textContent = `P${number} 🔵`;
                 }
 
-                slot.addEventListener("click", function () {
-
+                button.addEventListener("click", () => {
                     if (!currentUser || !currentUser.emailVerified) {
-                        alert("Please login with your verified email first!");
+                        showMessage("Please login with a verified email to book.");
                         return;
                     }
 
-                    selectedSlot = i;
+                    selectedSlot = number;
 
-                    if (bookingMessage) {
-                        bookingMessage.textContent =
-                            "You selected Parking Slot P" + i;
+                    const selectedText = $("selectedSlotText");
+                    if (selectedText) {
+                        selectedText.textContent = `Selected Parking Slot: P${number}`;
                     }
 
-                    if (bookBtn) {
-                        bookBtn.disabled = false;
-                    }
+                    if (bookBtn) bookBtn.disabled = false;
 
+                    showMessage(`You selected Parking Slot P${number}.`);
                     displaySlots();
                 });
             }
 
-            parkingGrid.appendChild(slot);
+            parkingGrid.appendChild(button);
         }
 
         updateDashboard();
     }
 
-    // 10. PARKING FEE CALCULATOR
+    // SLOT FILTERS
+    function setFilter(filter) {
+        slotFilter = filter;
 
-    if (durationSelect && feeAmount) {
+        document.querySelectorAll(".slot-filters button").forEach(button => {
+            button.classList.remove("active");
+        });
 
-        durationSelect.addEventListener("change", function () {
+        const activeButton = {
+            all: $("showAllSlots"),
+            available: $("showAvailableSlots"),
+            occupied: $("showOccupiedSlots")
+        }[filter];
 
-            const hours = Number(durationSelect.value);
-            const fee = hours * feePerHour;
+        activeButton?.classList.add("active");
+        displaySlots();
+    }
 
-            feeAmount.textContent =
-                "Estimated Fee: ₹" + fee;
+    $("showAllSlots")?.addEventListener("click", () => setFilter("all"));
+    $("showAvailableSlots")?.addEventListener("click", () => setFilter("available"));
+    $("showOccupiedSlots")?.addEventListener("click", () => setFilter("occupied"));
+
+    // FEE CALCULATOR
+    function updateFee() {
+        const hours = Number(duration?.value || 1);
+        if (feeAmount) {
+            feeAmount.textContent = `₹${hours * FEE_PER_HOUR}`;
+        }
+    }
+
+    duration?.addEventListener("change", updateFee);
+    updateFee();
+
+    // LOCATION SEARCH AND SELECTION
+    function setupLocations() {
+        if (!locationResults) return;
+
+        const cards = [...locationResults.querySelectorAll(".location-card")];
+
+        cards.forEach(card => {
+            if (card.querySelector("button")) return;
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "location-select-btn";
+            button.textContent = "Select Location";
+
+            button.addEventListener("click", () => {
+                const heading = card.querySelector("h3");
+                selectedLocation = heading
+                    ? heading.textContent.trim()
+                    : "City Center Parking";
+
+                if (locationMessage) {
+                    locationMessage.textContent =
+                        `Selected Location: ${selectedLocation}`;
+                }
+
+                showMessage(`Choose a parking slot at ${selectedLocation}.`);
+
+                document.querySelector(".parking-dashboard")
+                    ?.scrollIntoView({ behavior: "smooth" });
+            });
+
+            card.appendChild(button);
         });
     }
 
-    // 11. BOOK PARKING SLOT - FIRESTORE TRANSACTION
+    function filterLocations() {
+        if (!locationResults) return;
 
-    if (bookBtn) {
+        const query = (locationSearch?.value || "").trim().toLowerCase();
+        let visible = 0;
 
-        bookBtn.addEventListener("click", async function () {
+        locationResults.querySelectorAll(".location-card").forEach(card => {
+            const matches = card.textContent.toLowerCase().includes(query);
+            card.hidden = !matches;
+            if (matches) visible++;
+        });
 
-            if (selectedSlot === null) {
-                alert("Please select a parking slot first!");
-                return;
-            }
+        if (locationMessage && query && visible === 0) {
+            locationMessage.textContent = "No matching locations found.";
+        } else if (locationMessage && query) {
+            locationMessage.textContent = `${visible} location(s) found.`;
+        } else if (locationMessage) {
+            locationMessage.textContent = "";
+        }
+    }
 
-            const user = auth.currentUser;
+    setupLocations();
 
-            if (!user || !user.emailVerified) {
-                alert("Please login with your verified email first!");
-                return;
-            }
+    searchLocationBtn?.addEventListener("click", filterLocations);
+    locationSearch?.addEventListener("input", filterLocations);
 
-            const vehicleType =
-                document.getElementById("vehicleType");
+    // BOOKING CONFIRMATION
+    bookBtn?.addEventListener("click", async () => {
+        if (selectedSlot === null) {
+            showMessage("Please select a parking slot first.");
+            return;
+        }
 
-            const vehicleNumberInput =
-                document.getElementById("vehicleNumber");
+        const user = auth.currentUser;
 
-            const selectedVehicle =
-                vehicleType ? vehicleType.value : "";
+        if (!user || !user.emailVerified) {
+            showMessage("Please login with a verified email first.");
+            return;
+        }
 
-            const vehicleNumber = vehicleNumberInput
-                ? vehicleNumberInput.value.trim().toUpperCase()
-                : "";
+        const vehicle = vehicleType?.value || "";
+        const number = vehicleNumber?.value.trim().toUpperCase() || "";
+        const hours = Number(duration?.value || 1);
 
-            if (!selectedVehicle) {
-                alert("Please select your vehicle!");
-                if (vehicleType) vehicleType.focus();
-                return;
-            }
+        if (!vehicle || !number) {
+            showMessage("Please enter your vehicle details.");
+            return;
+        }
 
-            if (!vehicleNumber) {
-                alert("Please enter your vehicle registration number!");
-                if (vehicleNumberInput) vehicleNumberInput.focus();
-                return;
-            }
+        if (!Number.isInteger(hours) || hours < 1 || hours > 12) {
+            showMessage("Please select a valid duration.");
+            return;
+        }
 
-            const bookedSlot = selectedSlot;
+        const slotNumber = selectedSlot;
+        const bookingID = "PS" + Date.now();
+        const fee = hours * FEE_PER_HOUR;
 
-            const bookingID =
-                "PS" + Date.now().toString().slice(-6);
+        bookBtn.disabled = true;
+        showMessage("Processing your booking...");
 
-            const selectedHours = durationSelect
-                ? Number(durationSelect.value)
-                : 1;
+        try {
+            const slotRef = doc(db, "parkingSlots", `p${slotNumber}`);
 
-            if (!Number.isFinite(selectedHours) ||
-                selectedHours < 1) {
-                alert("Please select a valid parking duration.");
-                return;
-            }
+            await runTransaction(db, async transaction => {
+                const snapshot = await transaction.get(slotRef);
 
-            const totalFee = selectedHours * feePerHour;
+                if (!snapshot.exists()) {
+                    throw new Error("This parking slot is not configured in Firestore.");
+                }
 
-            bookBtn.disabled = true;
+                const data = snapshot.data();
 
-            if (bookingMessage) {
-                bookingMessage.textContent =
-                    "Processing your booking...";
-            }
+                if (data.status !== "available") {
+                    throw new Error("This slot is already booked. Please choose another.");
+                }
 
-            try {
-
-                const slotRef = doc(
-                    db,
-                    "parkingSlots",
-                    "p" + bookedSlot
-                );
-
-                await runTransaction(db, async function (transaction) {
-
-                    const slotSnapshot =
-                        await transaction.get(slotRef);
-
-                    if (!slotSnapshot.exists()) {
-                        throw new Error("Parking slot does not exist.");
-                    }
-
-                    const slotData = slotSnapshot.data();
-
-                    if (slotData.status !== "available") {
-                        throw new Error(
-                            "This slot is already booked. Please select another slot."
-                        );
-                    }
-
-                    transaction.update(slotRef, {
-                        status: "booked",
-                        bookedBy: user.uid,
-                        bookingId: bookingID,
-                        bookedAt: serverTimestamp()
-                    });
+                transaction.update(slotRef, {
+                    status: "booked",
+                    slotNumber,
+                    bookedBy: user.uid,
+                    bookingId: bookingID,
+                    bookedAt: serverTimestamp()
                 });
+            });
 
-                const bookingRecord = {
-                    id: bookingID,
-                    slot: bookedSlot,
-                    location: selectedLocationName,
-                    vehicle: selectedVehicle,
-                    vehicleNumber: vehicleNumber,
-                    hours: selectedHours,
-                    fee: totalFee
-                };
+            const booking = {
+                id: bookingID,
+                slot: slotNumber,
+                location: selectedLocation,
+                vehicle,
+                vehicleNumber: number,
+                hours,
+                fee,
+                status: "confirmed",
+                createdAt: new Date().toISOString()
+            };
 
-                lastBookedSlot = bookedSlot;
-                lastBookingID = bookingID;
+            bookingHistory.push(booking);
+            activeBooking = booking;
 
-                bookingHistory.push(bookingRecord);
-                saveBookingHistory();
-                displayBookingHistory();
+            saveHistory();
+            displayHistory();
 
-                if (bookingMessage) {
-                    bookingMessage.textContent =
-                        "Booking Successful!";
-                }
-
-                if (bookingDetails) {
-
-                    bookingDetails.hidden = false;
-
-                    bookingDetails.innerHTML = `
-                        <h3>✓ Booking Confirmed!</h3>
-
-                        <p><b>Booking ID:</b> ${escapeHTML(bookingID)}</p>
-                        <p><b>Parking Slot:</b> P${bookedSlot}</p>
-                        <p><b>Vehicle:</b> ${escapeHTML(selectedVehicle)}</p>
-                        <p><b>Vehicle Number:</b> ${escapeHTML(vehicleNumber)}</p>
-                        <p><b>Location:</b> ${escapeHTML(selectedLocationName)}</p>
-                        <p><b>Duration:</b> ${selectedHours} Hours</p>
-                        <p><b>Total Fee:</b> ₹${totalFee}</p>
-                        <p><b>Status:</b> Confirmed</p>
-                        <p><b>System:</b> ParkSmart</p>
-
-                        ${generateQRCode(bookingRecord)}
-                    `;
-                }
-
-                if (cancelBookingBtn) {
-                    cancelBookingBtn.hidden = false;
-                }
-
-                selectedSlot = null;
-
-                displaySlots();
-                updateAdminDashboard();
-
-            } catch (error) {
-
-                console.error("Booking error:", error);
-
-                if (bookingMessage) {
-                    bookingMessage.textContent =
-                        error.message || "Booking failed. Please try again.";
-                }
-
-                alert(
-                    error.message ||
-                    "Unable to complete booking. Please try again."
-                );
-
-                selectedSlot = null;
-                displaySlots();
-
-            } finally {
-
-                if (bookBtn) {
-                    bookBtn.disabled = true;
-                }
+            if (bookingDetails) {
+                bookingDetails.hidden = false;
+                bookingDetails.innerHTML = `
+                    <h3>✓ Booking Confirmed!</h3>
+                    <p><b>Booking ID:</b> ${escapeHTML(booking.id)}</p>
+                    <p><b>Parking Slot:</b> P${booking.slot}</p>
+                    <p><b>Vehicle:</b> ${escapeHTML(booking.vehicle)}</p>
+                    <p><b>Vehicle Number:</b> ${escapeHTML(booking.vehicleNumber)}</p>
+                    <p><b>Location:</b> ${escapeHTML(booking.location)}</p>
+                    <p><b>Duration:</b> ${booking.hours} Hours</p>
+                    <p><b>Total Fee:</b> ₹${booking.fee}</p>
+                    <p><b>Status:</b> Confirmed</p>
+                    ${createQR(booking)}
+                    <button id="cancelBookingBtn" class="cancel-booking-btn"
+                        type="button">Cancel Booking</button>
+                `;
             }
-        });
-    }
 
-    // 12. PRINT TICKET / SAVE AS PDF
+            selectedSlot = null;
+            showMessage("Booking successful!", "green");
+            displaySlots();
 
-    document.addEventListener("click", function (event) {
+        } catch (error) {
+            console.error("Booking error:", error);
+            showMessage(error.message || "Booking failed. Please try again.", "red");
+            selectedSlot = null;
+            displaySlots();
+        } finally {
+            bookBtn.disabled = true;
+        }
+    });
 
-        const ticketButton =
-            event.target.closest("[data-ticket-action]");
+    // CANCEL OWN BOOKING
+    bookingDetails?.addEventListener("click", async event => {
+        if (event.target.id !== "cancelBookingBtn") return;
 
-        if (!ticketButton) return;
+        const user = auth.currentUser;
+        const booking = activeBooking;
 
-        const ticket =
-            ticketButton.closest(".parksmart-qr-ticket");
+        if (!user || !user.emailVerified || !booking) {
+            showMessage("No active booking is available to cancel.");
+            return;
+        }
 
+        if (!confirm("Are you sure you want to cancel this booking?")) return;
+
+        const button = event.target;
+        button.disabled = true;
+
+        try {
+            const slotRef = doc(db, "parkingSlots", `p${booking.slot}`);
+
+            await runTransaction(db, async transaction => {
+                const snapshot = await transaction.get(slotRef);
+
+                if (!snapshot.exists()) {
+                    throw new Error("Parking slot does not exist.");
+                }
+
+                const data = snapshot.data();
+
+                if (
+                    data.status !== "booked" ||
+                    data.bookedBy !== user.uid ||
+                    data.bookingId !== booking.id
+                ) {
+                    throw new Error("You can only cancel your own active booking.");
+                }
+
+                transaction.set(slotRef, {
+                    slotNumber: booking.slot,
+                    status: "available"
+                });
+            });
+
+            booking.status = "cancelled";
+            saveHistory();
+            displayHistory();
+
+            activeBooking = null;
+            bookingDetails.hidden = true;
+            showMessage("Booking cancelled successfully.", "green");
+
+        } catch (error) {
+            console.error("Cancellation error:", error);
+            showMessage(error.message || "Unable to cancel booking.", "red");
+            button.disabled = false;
+        }
+    });
+
+    // PRINT / SAVE QR TICKET
+    document.addEventListener("click", event => {
+        const button = event.target.closest("[data-ticket-action]");
+        if (!button) return;
+
+        const ticket = button.closest(".parksmart-qr-ticket");
         if (!ticket) return;
 
-        document.querySelectorAll(".parksmart-qr-ticket")
-            .forEach(function (item) {
-                item.classList.remove("print-target");
-            });
+        document.querySelectorAll(".parksmart-qr-ticket").forEach(item => {
+            item.classList.remove("print-target");
+        });
 
         ticket.classList.add("print-target");
         document.body.classList.add("printing-ticket");
 
-        const qrImage = ticket.querySelector("img");
+        const printTicket = () => window.print();
+        const image = ticket.querySelector("img");
 
-        function openPrintWindow() {
-            window.print();
-        }
-
-        if (qrImage && !qrImage.complete) {
-
-            qrImage.addEventListener(
-                "load",
-                openPrintWindow,
-                { once: true }
-            );
-
-            qrImage.addEventListener(
-                "error",
-                openPrintWindow,
-                { once: true }
-            );
-
-            setTimeout(function () {
-                if (
-                    document.body.classList.contains("printing-ticket")
-                ) {
-                    openPrintWindow();
-                }
-            }, 2500);
-
+        if (image && !image.complete) {
+            image.addEventListener("load", printTicket, { once: true });
+            image.addEventListener("error", printTicket, { once: true });
         } else {
-            openPrintWindow();
+            printTicket();
         }
     });
 
-    window.addEventListener("afterprint", function () {
-
+    window.addEventListener("afterprint", () => {
         document.body.classList.remove("printing-ticket");
 
-        document.querySelectorAll(".parksmart-qr-ticket")
-            .forEach(function (ticket) {
-                ticket.classList.remove("print-target");
-            });
+        document.querySelectorAll(".parksmart-qr-ticket").forEach(ticket => {
+            ticket.classList.remove("print-target");
+        });
     });
 
-    // 13. ADMIN DASHBOARD - SAFE DISPLAY ONLY
+    // ADMIN OVERVIEW
+    function updateAdmin() {
+        const list = $("adminBookingList");
+        if (!list) return;
 
-    function updateAdminDashboard() {
+        list.innerHTML = "";
 
-        const adminTotal = document.getElementById("adminTotal");
-        const adminAvailable = document.getElementById("adminAvailable");
-        const adminOccupied = document.getElementById("adminOccupied");
-        const adminBookingList = document.getElementById("adminBookingList");
-
-        if (adminTotal) {
-            adminTotal.textContent = totalSlots;
-        }
-
-        if (adminAvailable) {
-            adminAvailable.textContent =
-                totalSlots - occupied.length;
-        }
-
-        if (adminOccupied) {
-            adminOccupied.textContent = occupied.length;
-        }
-
-        if (adminBookingList) {
-
-            adminBookingList.innerHTML = "";
-
-            if (occupied.length === 0) {
-                adminBookingList.innerHTML =
-                    "<p>No occupied parking slots.</p>";
-                return;
-            }
-
-            occupied.forEach(function (slotNumber) {
-
-                const item = document.createElement("div");
-                item.className = "admin-slot";
-
-                item.innerHTML = `
-                    <span>
-                        Parking Slot P${slotNumber} - Occupied
-                    </span>
-                    <button type="button" disabled
-                        title="Admin permissions need secure setup">
-                        Release Slot
-                    </button>
-                `;
-
-                adminBookingList.appendChild(item);
-            });
-        }
-    }
-
-    // 14. PARKING LOCATIONS DATA
-
-    const locations = [
-        {
-            name: "City Center Parking",
-            address: "Main City Center",
-            available: 12
-        },
-        {
-            name: "Shopping Mall Parking",
-            address: "Shopping Mall Area",
-            available: 18
-        },
-        {
-            name: "Railway Station Parking",
-            address: "Near Railway Station",
-            available: 9
-        },
-        {
-            name: "Bus Stand Parking",
-            address: "Near Bus Stand",
-            available: 15
-        },
-        {
-            name: "Hospital Parking",
-            address: "Near City Hospital",
-            available: 7
-        },
-        {
-            name: "Market Parking",
-            address: "Main Market Road",
-            available: 10
-        }
-    ];
-
-    // 15. DISPLAY PARKING LOCATIONS
-
-    function displayLocations(searchText = "") {
-
-        if (!locationResults) return;
-
-        locationResults.innerHTML = "";
-
-        const filteredLocations = locations.filter(function (location) {
-
-            return (
-                location.name.toLowerCase().includes(
-                    searchText.toLowerCase()
-                ) ||
-                location.address.toLowerCase().includes(
-                    searchText.toLowerCase()
-                )
-            );
-        });
-
-        if (filteredLocations.length === 0) {
-            locationResults.textContent =
-                "No parking locations found.";
+        if (!occupiedSlots.length) {
+            list.innerHTML = "<p>No occupied parking slots.</p>";
             return;
         }
 
-        filteredLocations.forEach(function (location) {
-
-            const card = document.createElement("div");
-            card.className = "location-card";
-
-            card.innerHTML = `
-                <h3>📍 ${escapeHTML(location.name)}</h3>
-                <p>${escapeHTML(location.address)}</p>
-                <p>Available Slots: ${location.available}</p>
-                <button type="button">Select Location</button>
-            `;
-
-            card.querySelector("button")
-                .addEventListener("click", function () {
-
-                    selectedLocationName = location.name;
-
-                    if (locationMessage) {
-                        locationMessage.textContent =
-                            "Selected Location: " +
-                            selectedLocationName;
-                    }
-
-                    if (bookingMessage) {
-                        bookingMessage.textContent =
-                            "Choose a parking slot at " +
-                            selectedLocationName;
-                    }
-
-                    const dashboard =
-                        document.querySelector(".parking-dashboard");
-
-                    if (dashboard) {
-                        dashboard.scrollIntoView({
-                            behavior: "smooth"
-                        });
-                    }
-                });
-
-            locationResults.appendChild(card);
+        occupiedSlots.forEach(number => {
+            const item = document.createElement("div");
+            item.className = "admin-slot";
+            item.textContent = `Parking Slot P${number} - Occupied`;
+            list.appendChild(item);
         });
     }
 
-    // 16. SEARCH PARKING LOCATIONS
-
-    if (searchLocationBtn && locationSearch) {
-
-        searchLocationBtn.addEventListener("click", function () {
-            displayLocations(locationSearch.value.trim());
-        });
-
-        locationSearch.addEventListener("input", function () {
-            displayLocations(locationSearch.value.trim());
-        });
-
-        displayLocations();
-    }
-
-    // 17. PARKING SLOT FILTERS
-
-    const showAllSlots =
-        document.getElementById("showAllSlots");
-
-    const showAvailableSlots =
-        document.getElementById("showAvailableSlots");
-
-    const showOccupiedSlots =
-        document.getElementById("showOccupiedSlots");
-
-    function setSlotFilter(filter) {
-
-        currentSlotFilter = filter;
-
-        document.querySelectorAll(".slot-filters button")
-            .forEach(function (button) {
-                button.classList.remove("active");
-            });
-
-        if (filter === "all" && showAllSlots) {
-            showAllSlots.classList.add("active");
+    // REAL-TIME FIRESTORE SLOT UPDATES
+    function startParkingListener() {
+        if (unsubscribeSlots) {
+            unsubscribeSlots();
+            unsubscribeSlots = null;
         }
 
-        if (filter === "available" && showAvailableSlots) {
-            showAvailableSlots.classList.add("active");
-        }
-
-        if (filter === "occupied" && showOccupiedSlots) {
-            showOccupiedSlots.classList.add("active");
-        }
-
-        displaySlots();
-    }
-
-    if (showAllSlots) {
-        showAllSlots.addEventListener("click", function () {
-            setSlotFilter("all");
-        });
-    }
-
-    if (showAvailableSlots) {
-        showAvailableSlots.addEventListener("click", function () {
-            setSlotFilter("available");
-        });
-    }
-
-    if (showOccupiedSlots) {
-        showOccupiedSlots.addEventListener("click", function () {
-            setSlotFilter("occupied");
-        });
-    }
-
-    setSlotFilter("all");
-
-    // 18. CANCEL OWN BOOKING - FIRESTORE
-
-    if (cancelBookingBtn) {
-
-        cancelBookingBtn.addEventListener("click", async function () {
-
-            const user = auth.currentUser;
-
-            if (
-                !user ||
-                !user.emailVerified ||
-                lastBookedSlot === null ||
-                lastBookingID === null
-            ) {
-                alert("No active booking is available to cancel.");
-                return;
-            }
-
-            const cancelledSlot = lastBookedSlot;
-            const cancelledID = lastBookingID;
-
-            cancelBookingBtn.disabled = true;
-
-            if (bookingMessage) {
-                bookingMessage.textContent =
-                    "Cancelling your booking...";
-            }
-
-            try {
-
-                const slotRef = doc(
-                    db,
-                    "parkingSlots",
-                    "p" + cancelledSlot
-                );
-
-                await runTransaction(db, async function (transaction) {
-
-                    const slotSnapshot =
-                        await transaction.get(slotRef);
-
-                    if (!slotSnapshot.exists()) {
-                        throw new Error("Parking slot does not exist.");
-                    }
-
-                    const slotData = slotSnapshot.data();
-
-                    if (
-                        slotData.status !== "booked" ||
-                        slotData.bookedBy !== user.uid ||
-                        slotData.bookingId !== cancelledID
-                    ) {
-                        throw new Error(
-                            "You can only cancel your own active booking."
-                        );
-                    }
-
-                    // Replace the document with only these two fields.
-                    // This matches the current Firestore cancellation rule.
-                    transaction.set(slotRef, {
-                        slotNumber: cancelledSlot,
-                        status: "available"
-                    });
-                });
-
-                bookingHistory = bookingHistory.filter(
-                    function (booking) {
-                        return booking.id !== cancelledID;
-                    }
-                );
-
-                saveBookingHistory();
-                displayBookingHistory();
-
-                lastBookedSlot = null;
-                lastBookingID = null;
-
-                if (bookingDetails) {
-                    bookingDetails.hidden = true;
-                }
-
-                cancelBookingBtn.hidden = true;
-
-                if (bookingMessage) {
-                    bookingMessage.textContent =
-                        "Booking Cancelled Successfully!";
-                }
-
-                selectedSlot = null;
-
-                displaySlots();
-                updateDashboard();
-                updateAdminDashboard();
-
-            } catch (error) {
-
-                console.error("Cancellation error:", error);
-
-                if (bookingMessage) {
-                    bookingMessage.textContent =
-                        error.message || "Cancellation failed.";
-                }
-
-                alert(
-                    error.message ||
-                    "Unable to cancel booking. Please try again."
-                );
-
-            } finally {
-
-                cancelBookingBtn.disabled = false;
-            }
-        });
-    }
-
-    // 19. INITIAL PAGE SETUP
-
-    if (bookBtn) {
-        bookBtn.disabled = true;
-    }
-
-    if (cancelBookingBtn) {
-        cancelBookingBtn.hidden = true;
-    }
-
-    displaySlots();
-    updateAdminDashboard();
-    displayBookingHistory();
-
-    // 20. FIREBASE LOGIN + SINGLE REAL-TIME LISTENER
-
-    onAuthStateChanged(auth, function (user) {
-
-        if (parkingUnsubscribe) {
-            parkingUnsubscribe();
-            parkingUnsubscribe = null;
-        }
-
-        currentUser = user || null;
-
-        selectedSlot = null;
-        lastBookedSlot = null;
-        lastBookingID = null;
-
-        if (bookBtn) {
-            bookBtn.disabled = true;
-        }
-
-        if (cancelBookingBtn) {
-            cancelBookingBtn.hidden = true;
-        }
-
-        if (bookingDetails) {
-            bookingDetails.hidden = true;
-        }
-
-        loadBookingHistory();
-
-        if (!user || !user.emailVerified) {
-
-            occupied = [];
-
-            displaySlots();
-            updateAdminDashboard();
-
-            if (bookingMessage) {
-                bookingMessage.textContent =
-                    "Please login with your verified email to book parking.";
-            }
-
-            return;
-        }
-
-        parkingUnsubscribe = onSnapshot(
+        unsubscribeSlots = onSnapshot(
             collection(db, "parkingSlots"),
+            snapshot => {
+                occupiedSlots = [];
 
-            function (snapshot) {
+                snapshot.forEach(parkingDoc => {
+                    const data = parkingDoc.data();
 
-                occupied = [];
-
-                snapshot.forEach(function (parkingDoc) {
-
-                    const slotData = parkingDoc.data();
-
-                    if (slotData.status === "booked") {
-                        occupied.push(
-                            Number(slotData.slotNumber)
+                    if (data.status === "booked") {
+                        const number = Number(
+                            data.slotNumber || parkingDoc.id.replace("p", "")
                         );
+
+                        if (Number.isInteger(number) &&
+                            number >= 1 && number <= TOTAL_SLOTS) {
+                            occupiedSlots.push(number);
+                        }
                     }
                 });
 
-                displaySlots();
-                updateAdminDashboard();
-            },
+                occupiedSlots = [...new Set(occupiedSlots)].sort((a, b) => a - b);
 
-            function (error) {
-
-                console.error("Firestore parking error:", error);
-
-                if (bookingMessage) {
-                    bookingMessage.textContent =
-                        "Unable to load parking updates. Please try again.";
+                if (selectedSlot && occupiedSlots.includes(selectedSlot)) {
+                    selectedSlot = null;
+                    showMessage("That slot was just booked by another user.");
                 }
+
+                displaySlots();
+                updateAdmin();
+            },
+            error => {
+                console.error("Firestore error:", error);
+                showMessage("Unable to load parking availability. Please refresh.");
             }
         );
+    }
+
+    // INITIAL PAGE
+    if (bookBtn) bookBtn.disabled = true;
+    if (cancelBtn) cancelBtn.hidden = true;
+
+    displaySlots();
+    updateDashboard();
+    updateAdmin();
+
+    // AUTH STATE
+    onAuthStateChanged(auth, user => {
+        currentUser = user || null;
+        selectedSlot = null;
+
+        if (bookBtn) bookBtn.disabled = true;
+
+        if (bookingDetails) bookingDetails.hidden = true;
+
+        if (!user || !user.emailVerified) {
+            if (unsubscribeSlots) {
+                unsubscribeSlots();
+                unsubscribeSlots = null;
+            }
+
+            occupiedSlots = [];
+            displaySlots();
+            updateAdmin();
+
+            if (user && !user.emailVerified) {
+                showMessage("Please verify your email before booking.");
+            } else {
+                showMessage("Please login with a verified email to book parking.");
+            }
+
+            loadHistory();
+            return;
+        }
+
+        loadHistory();
+        startParkingListener();
     });
 
 });
