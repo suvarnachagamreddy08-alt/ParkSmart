@@ -9,81 +9,184 @@ import {
     signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const loginForm = document.getElementById("loginForm");
     const loginMessage = document.getElementById("loginMessage");
     const forgotPassword = document.getElementById("forgotPassword");
+    const loginButton = document.getElementById("loginSubmitBtn");
+
+    if (!loginForm || !loginMessage) {
+        console.error("Login form elements not found.");
+        return;
+    }
+
+
+    function showMessage(message, color = "red") {
+        loginMessage.textContent = message;
+        loginMessage.style.color = color;
+    }
+
+
+    // ==========================
+    // LOGIN FUNCTION
+    // ==========================
 
     loginForm.addEventListener("submit", async function (event) {
+
         event.preventDefault();
 
         const email = document.getElementById("loginEmail").value.trim();
         const password = document.getElementById("loginPassword").value;
 
-        loginMessage.textContent = "Please wait...";
-        loginMessage.style.color = "blue";
-
-        try {
-            const userCredential = await signInWithEmailAndPassword(
-                auth, email, password
-            );
-
-            await reload(userCredential.user);
-
-            if (!userCredential.user.emailVerified) {
-
-                await sendEmailVerification(userCredential.user);
-                await signOut(auth);
-
-                loginMessage.textContent =
-                    "Verification email sent again! Check your Gmail Inbox and Spam folder.";
-
-                loginMessage.style.color = "red";
-                return;
-            }
-
-            loginMessage.textContent = "Login successful! Welcome to ParkSmart.";
-            loginMessage.style.color = "green";
-
-            setTimeout(function () {
-                window.location.href = "index.html";
-            }, 1500);
-
-        } catch (error) {
-            loginMessage.style.color = "red";
-
-            if (error.code === "auth/invalid-credential") {
-                loginMessage.textContent = "Incorrect email or password.";
-            } else if (error.code === "auth/invalid-email") {
-                loginMessage.textContent = "Please enter a valid email.";
-            } else {
-                loginMessage.textContent = error.message;
-            }
-        }
-    });
-
-    forgotPassword.addEventListener("click", async function (event) {
-        event.preventDefault();
-
-        const email = document.getElementById("loginEmail").value.trim();
-
-        if (!email) {
-            loginMessage.textContent = "Please enter your email address first.";
-            loginMessage.style.color = "red";
+        if (!email || !password) {
+            showMessage("Please enter your email and password.");
             return;
         }
 
-        try {
-            await sendPasswordResetEmail(auth, email);
-            loginMessage.textContent =
-                "Password reset link sent! Please check your email.";
-            loginMessage.style.color = "green";
-        } catch (error) {
-            loginMessage.textContent =
-                "Unable to send reset email. Please check your email address.";
-            loginMessage.style.color = "red";
+        if (loginButton) {
+            loginButton.disabled = true;
+            loginButton.textContent = "Please wait...";
         }
+
+        showMessage("Checking your account...", "blue");
+
+        try {
+
+            const userCredential = await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            const user = userCredential.user;
+
+            await reload(user);
+
+            if (!user.emailVerified) {
+
+                try {
+                    await sendEmailVerification(user);
+                } catch (verificationError) {
+                    console.error(verificationError);
+                }
+
+                await signOut(auth);
+
+                showMessage(
+                    "Your email is not verified. Check your Gmail Inbox and Spam folder for the verification link."
+                );
+
+                return;
+            }
+
+
+            showMessage(
+                "Login successful! Welcome to ParkSmart.",
+                "green"
+            );
+
+            setTimeout(function () {
+                window.location.href = "index.html";
+            }, 1000);
+
+
+        } catch (error) {
+
+            console.error("Login error:", error);
+
+            switch (error.code) {
+
+                case "auth/invalid-email":
+                    showMessage("Please enter a valid email address.");
+                    break;
+
+                case "auth/invalid-credential":
+                case "auth/wrong-password":
+                case "auth/user-not-found":
+                    showMessage("Incorrect email or password.");
+                    break;
+
+                case "auth/too-many-requests":
+                    showMessage(
+                        "Too many attempts. Please try again later."
+                    );
+                    break;
+
+                case "auth/network-request-failed":
+                    showMessage(
+                        "Network error. Please check your internet connection."
+                    );
+                    break;
+
+                default:
+                    showMessage(
+                        "Login failed. Please try again."
+                    );
+            }
+
+        } finally {
+
+            if (loginButton) {
+                loginButton.disabled = false;
+                loginButton.textContent = "↪ Login";
+            }
+
+        }
+
     });
+
+
+    // ==========================
+    // FORGOT PASSWORD
+    // ==========================
+
+    if (forgotPassword) {
+
+        forgotPassword.addEventListener("click", async function (event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("loginEmail").value.trim();
+
+            if (!email) {
+                showMessage(
+                    "Please enter your registered email address first."
+                );
+                document.getElementById("loginEmail").focus();
+                return;
+            }
+
+            try {
+
+                showMessage("Sending password reset link...", "blue");
+
+                await sendPasswordResetEmail(auth, email);
+
+                showMessage(
+                    "Password reset link sent! Please check your email.",
+                    "green"
+                );
+
+            } catch (error) {
+
+                console.error("Password reset error:", error);
+
+                if (error.code === "auth/invalid-email") {
+                    showMessage("Please enter a valid email address.");
+                } else if (error.code === "auth/too-many-requests") {
+                    showMessage("Too many requests. Please try again later.");
+                } else {
+                    showMessage(
+                        "Unable to send reset email. Please try again."
+                    );
+                }
+
+            }
+
+        });
+
+    }
 
 });
