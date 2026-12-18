@@ -9,68 +9,95 @@ import {
 document.addEventListener("DOMContentLoaded", () => {
 
     const loginButton = document.getElementById("loginNavBtn");
+
     const userActions = document.querySelector(".nav-user-actions");
 
     if (!userActions) return;
 
-    onAuthStateChanged(auth, user => {
+    let welcomeText = document.getElementById("welcomeUser");
 
-        userActions.innerHTML = "";
+    if (!welcomeText) {
+        welcomeText = document.createElement("span");
+        welcomeText.id = "welcomeUser";
+        userActions.prepend(welcomeText);
+    }
 
-        if (user && user.emailVerified) {
+    let logoutButton = document.getElementById("logoutBtn");
 
-            if (loginButton) {
-                loginButton.style.display = "none";
-            }
+    if (!logoutButton) {
+        logoutButton = document.createElement("button");
+        logoutButton.id = "logoutBtn";
+        logoutButton.type = "button";
+        logoutButton.textContent = "Logout";
+        userActions.appendChild(logoutButton);
+    }
 
-            const welcome = document.createElement("span");
-            welcome.className = "welcome-user";
+    function showGuest() {
+        welcomeText.textContent = "";
+        welcomeText.hidden = true;
 
-            const displayName =
-                user.displayName ||
-                user.email?.split("@")[0] ||
-                "User";
+        logoutButton.hidden = true;
 
-            welcome.textContent = `Welcome, ${displayName}`;
+        if (loginButton) {
+            loginButton.hidden = false;
+            loginButton.textContent = "Login / Signup";
+            loginButton.onclick = () => {
+                window.location.href = "login.html";
+            };
+        }
+    }
 
-            const logoutButton = document.createElement("button");
-            logoutButton.type = "button";
-            logoutButton.className = "logout-btn";
-            logoutButton.textContent = "Logout";
+    function showUser(user) {
+        const displayName =
+            user.displayName ||
+            user.email?.split("@")[0] ||
+            "User";
 
-            logoutButton.addEventListener("click", async () => {
+        welcomeText.textContent = `Welcome, ${displayName}`;
+        welcomeText.hidden = false;
 
-                logoutButton.disabled = true;
-                logoutButton.textContent = "Logging out...";
+        logoutButton.hidden = false;
 
-                try {
-                    await signOut(auth);
-                    window.location.href = "login.html";
+        if (loginButton) {
+            loginButton.hidden = true;
+        }
 
-                } catch (error) {
-                    console.error("Logout error:", error);
-                    alert("Logout failed. Please try again.");
+        if (!user.emailVerified) {
+            welcomeText.textContent += " (Verify Email)";
+        }
+    }
 
-                    logoutButton.disabled = false;
-                    logoutButton.textContent = "Logout";
-                }
-            });
+    logoutButton.addEventListener("click", async () => {
 
-            userActions.appendChild(welcome);
-            userActions.appendChild(logoutButton);
+        const confirmed = confirm(
+            "Are you sure you want to logout?"
+        );
 
-        } else {
+        if (!confirmed) return;
 
-            if (loginButton) {
-                loginButton.style.display = "inline-block";
-            }
+        logoutButton.disabled = true;
 
-            const signupButton = document.createElement("a");
-            signupButton.href = "signup.html";
-            signupButton.className = "nav-btn";
-            signupButton.textContent = "Sign Up";
+        try {
+            await signOut(auth);
+            window.location.href = "login.html";
 
-            userActions.appendChild(signupButton);
+        } catch (error) {
+            console.error("Logout error:", error);
+            alert("Unable to logout. Please try again.");
+
+        } finally {
+            logoutButton.disabled = false;
         }
     });
+
+    onAuthStateChanged(auth, user => {
+
+        if (user) {
+            showUser(user);
+        } else {
+            showGuest();
+        }
+
+    });
+
 });
