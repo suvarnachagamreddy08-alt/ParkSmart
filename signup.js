@@ -4,13 +4,32 @@ import { auth } from "./firebase.js";
 import {
     createUserWithEmailAndPassword,
     updateProfile,
-    sendEmailVerification
+    sendEmailVerification,
+    signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
 
 document.addEventListener("DOMContentLoaded", function () {
 
     const signupForm = document.getElementById("signupForm");
     const signupMessage = document.getElementById("signupMessage");
+    const signupButton = document.getElementById("signupSubmitBtn");
+
+    if (!signupForm || !signupMessage) {
+        console.error("Signup form elements not found.");
+        return;
+    }
+
+
+    function showMessage(message, color = "red") {
+        signupMessage.textContent = message;
+        signupMessage.style.color = color;
+    }
+
+
+    // ==========================
+    // SIGNUP FUNCTION
+    // ==========================
 
     signupForm.addEventListener("submit", async function (event) {
 
@@ -21,61 +40,116 @@ document.addEventListener("DOMContentLoaded", function () {
         const password = document.getElementById("signupPassword").value;
         const confirmPassword = document.getElementById("confirmPassword").value;
 
-        if (password !== confirmPassword) {
-            signupMessage.textContent = "Passwords do not match!";
-            signupMessage.style.color = "red";
+
+        // NAME VALIDATION
+        if (name.length < 2) {
+            showMessage("Please enter your full name.");
             return;
         }
 
+
+        // PASSWORD VALIDATION
         if (password.length < 6) {
-            signupMessage.textContent =
-                "Password must contain at least 6 characters.";
-            signupMessage.style.color = "red";
+            showMessage("Password must contain at least 6 characters.");
             return;
         }
+
+
+        // CONFIRM PASSWORD
+        if (password !== confirmPassword) {
+            showMessage("Passwords do not match!");
+            return;
+        }
+
+
+        if (signupButton) {
+            signupButton.disabled = true;
+            signupButton.textContent = "Creating Account...";
+        }
+
+
+        showMessage("Creating your ParkSmart account...", "blue");
+
 
         try {
 
-            signupMessage.textContent = "Creating your account...";
-            signupMessage.style.color = "blue";
-
+            // CREATE FIREBASE ACCOUNT
             const userCredential = await createUserWithEmailAndPassword(
                 auth,
                 email,
                 password
             );
 
-            await updateProfile(userCredential.user, {
+            const user = userCredential.user;
+
+
+            // SAVE DISPLAY NAME
+            await updateProfile(user, {
                 displayName: name
             });
 
-            await sendEmailVerification(userCredential.user);
 
-            signupMessage.textContent =
-                "Account created! Verification link sent to your email. Please verify your email.";
+            // SEND VERIFICATION EMAIL
+            await sendEmailVerification(user);
 
-            signupMessage.style.color = "green";
+
+            // SIGN OUT UNTIL EMAIL IS VERIFIED
+            await signOut(auth);
+
+
+            showMessage(
+                "Account created successfully! A verification link has been sent to your email. Please verify it before logging in.",
+                "green"
+            );
+
 
             signupForm.reset();
 
+
+            // REDIRECT TO LOGIN
+            setTimeout(function () {
+                window.location.href = "login.html";
+            }, 3500);
+
+
         } catch (error) {
 
-            signupMessage.style.color = "red";
+            console.error("Signup error:", error);
 
-            if (error.code === "auth/email-already-in-use") {
-                signupMessage.textContent =
-                    "This email is already registered.";
-            } else if (error.code === "auth/invalid-email") {
-                signupMessage.textContent =
-                    "Please enter a valid email.";
-            } else if (error.code === "auth/weak-password") {
-                signupMessage.textContent =
-                    "Please choose a stronger password.";
-            } else {
-                signupMessage.textContent = error.message;
+
+            switch (error.code) {
+
+                case "auth/email-already-in-use":
+                    showMessage("This email is already registered. Please login.");
+                    break;
+
+                case "auth/invalid-email":
+                    showMessage("Please enter a valid email address.");
+                    break;
+
+                case "auth/weak-password":
+                    showMessage("Please choose a stronger password.");
+                    break;
+
+                case "auth/network-request-failed":
+                    showMessage("Network error. Please check your internet connection.");
+                    break;
+
+                case "auth/too-many-requests":
+                    showMessage("Too many attempts. Please try again later.");
+                    break;
+
+                default:
+                    showMessage("Unable to create account. Please try again.");
             }
 
-            console.error(error);
+        } finally {
+
+            if (signupButton) {
+                signupButton.disabled = false;
+                signupButton.textContent = "Create Account";
+            }
+
         }
 
     });
